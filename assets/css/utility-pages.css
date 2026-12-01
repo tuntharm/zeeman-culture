@@ -10,14 +10,14 @@
   --contact-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color: var(--contact-ink);
   background: var(--contact-canvas);
-  font-family: "Manrope Local", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-body);
   color-scheme: light;
 }
 
 .page--contact h1,
 .page--contact h2,
 .page--contact .brand {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 }
 
 .page--contact :focus-visible {
@@ -63,7 +63,7 @@
   background: linear-gradient(
     90deg,
     rgba(8, 37, 28, 0.88) 0,
-    rgba(8, 37, 28, 0.5) 36%,
+    rgba(8, 37, 28, 0.68) 36%,
     rgba(8, 37, 28, 0.08) 74%
   );
 }
@@ -127,7 +127,7 @@
   border-top: 1px solid var(--contact-gold);
   border-left: 1px solid var(--contact-forest);
   color: var(--contact-forest);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: clamp(1.55rem, 2.1vw, 1.9rem);
   font-style: italic;
   line-height: 1.22;
@@ -157,7 +157,7 @@
   margin-bottom: 6px;
   color: var(--contact-burgundy);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -237,7 +237,7 @@
   color: var(--contact-paper);
   background: var(--contact-burgundy);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -267,7 +267,7 @@
 .page--contact .form-field label {
   color: var(--contact-forest);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .page--contact .form-field input,
@@ -351,12 +351,12 @@
 
 .page--contact .form-status.is-success {
   color: var(--contact-forest);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .page--contact .form-status.is-error {
   color: var(--contact-burgundy);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .page--contact .contact-form.is-submitting {
@@ -462,8 +462,8 @@
     background: linear-gradient(
       to top,
       rgba(8, 37, 28, 0.78) 0,
-      rgba(8, 37, 28, 0.32) 46%,
-      rgba(8, 37, 28, 0.06) 100%
+      rgba(8, 37, 28, 0.60) 46%,
+      rgba(8, 37, 28, 0.15) 100%
     );
   }
 

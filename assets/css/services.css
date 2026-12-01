@@ -29,7 +29,7 @@
 .instagram-cities img { width:100%; height:auto; }
 .instagram-cities figcaption { padding-top:12px; }
 .bixdo-card { display:grid; grid-template-columns:1fr 1.35fr; gap:60px; align-items:center; padding-block:38px; border-block:1px solid #cbd1c5; margin-bottom:36px; }
-.bixdo-card__mark { font-size:52px; font-weight:700; letter-spacing:-.05em; }
+.bixdo-card__mark { font-size:52px; font-weight:600; letter-spacing:-.05em; }
 .bixdo-card__mark span { font-size:26px; letter-spacing:0; margin-left:12px; }
 .bixdo-card h3 { font-size:28px; margin-bottom:12px; }
 .bixdo-card p { max-width:50ch; }

@@ -59,7 +59,7 @@
     });
   };
 
-  if (counters.length && !motion.matches && "IntersectionObserver" in window) {
+  if (counters.length && !motion.matches && !navigator.connection?.saveData && "IntersectionObserver" in window) {
     counters.forEach(buildOdometer);
     const observer = new IntersectionObserver(
       (entries) => {

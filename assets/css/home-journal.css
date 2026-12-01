@@ -15,7 +15,7 @@
 .home-journal__copy { padding: 20px 0 8px; background: var(--home-canvas, #f7f8f4); }
 .home-journal__meta { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; color: #526558; font-size: .72rem; }
 .home-journal__sample { margin-bottom: 12px; color: #7a3340; font-size: .7rem; }
-.home-journal__copy h3 { margin-bottom: 14px; font-family: var(--home-display); font-weight: 700; font-size: clamp(1.35rem, 2vw, 1.85rem); line-height: 1.13; }
+.home-journal__copy h3 { margin-bottom: 14px; font-family: var(--home-display); font-weight: 600; font-size: clamp(1.35rem, 2vw, 1.85rem); line-height: 1.13; }
 .home-journal__copy h3 a { display: block; text-decoration-thickness: 1px; text-underline-offset: .15em; }
 .home-journal__copy h3 a:hover { text-decoration: underline; }
 .home-journal__copy > p:not([class]) { color: #42574a; font-size: .93rem; line-height: 1.65; }

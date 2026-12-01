@@ -96,7 +96,7 @@
   color: var(--white);
   background: var(--burgundy);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -151,6 +151,7 @@
 .page--about .about-engine__caption {
   grid-column: 1 / -1;
   align-self: start;
+  overflow-wrap: anywhere;
 }
 
 .page--about .about-engine__card {
@@ -278,7 +279,7 @@
   .page--about .about-engine__layout,
   .page--about .about-engine__board,
   .page--about .about-close__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .page--about .about-think__copy,

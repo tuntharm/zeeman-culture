@@ -3,22 +3,20 @@
   --ink-deep: #0b412f;
   --paper: #f7f8f4;
   --white: #fffdf8;
-  --sans: "Manrope Local", "Helvetica Neue", Arial, sans-serif;
-  --serif: "Instrument Serif Local", Georgia, serif;
   color: var(--ink);
   background: var(--paper);
 }
 
 .page--journal .brand {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
 }
 
 .page--journal h1,
 .page--journal .journal-card h2,
 .page--journal .journal-invitation h2,
 .page--journal .journal-related__heading h2 {
-  font-family: "Bluu Next Local", Georgia, serif;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 600;
 }
 
 .journal-intro {
@@ -46,7 +44,7 @@
 }
 
 .journal-intro h1 em {
-  font-family: "Instrument Serif Local", Georgia, serif;
+  font-family: var(--font-display);
   font-weight: 400;
 }
 

@@ -12,42 +12,74 @@
   --line: rgba(24, 55, 46, 0.18);
   --line-light: rgba(255, 253, 248, 0.24);
   --shadow: 0 18px 50px rgba(24, 55, 46, 0.12);
-  --sans: Inter, "Helvetica Neue", Arial, sans-serif;
-  --serif: Georgia, "Times New Roman", serif;
+  --font-cjk: "Noto Sans SC Local", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Cormorant Garamond Local", "Noto Sans SC Local", "Zeeman Georgia", Georgia, serif;
+  --font-body: "DM Sans Local", "Noto Sans SC Local", "Zeeman Arial", Arial, sans-serif;
+  --sans: var(--font-body);
+  --serif: var(--font-display);
   --header-height: 78px;
   --shell: 1240px;
 }
 
 @font-face {
-  font-family: "Manrope Local";
-  src: url("/assets/fonts/manrope-latin-variable-v1.woff2") format("woff2");
+  font-family: "Cormorant Garamond Local";
+  src: url("/assets/fonts/cormorant-garamond-latin-v1.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Bluu Next Local";
-  src: url("/assets/fonts/bluu-next-bold-latin-v1.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Instrument Serif Local";
-  src: url("/assets/fonts/instrument-serif-latin-400-normal-v1.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Instrument Serif Local";
-  src: url("/assets/fonts/instrument-serif-latin-400-italic-v1.woff2") format("woff2");
+  font-family: "Cormorant Garamond Local";
+  src: url("/assets/fonts/cormorant-garamond-italic-latin-v1.woff2") format("woff2");
   font-style: italic;
-  font-weight: 400;
+  font-weight: 400 500;
   font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans Local";
+  src: url("/assets/fonts/dm-sans-latin-v1.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans SC Local";
+  src: url("/assets/fonts/noto-sans-sc-subset-v1.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+/* Match the loaded faces' line boxes while the self-hosted fonts arrive. */
+@font-face {
+  font-family: "Zeeman Georgia";
+  src: local("Georgia");
+  size-adjust: 90.31%;
+  ascent-override: 102.31%;
+  descent-override: 31.78%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Zeeman Georgia";
+  src: local("Georgia Italic");
+  font-style: italic;
+  size-adjust: 80.35%;
+  ascent-override: 115%;
+  descent-override: 35.72%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Zeeman Arial";
+  src: local("Arial");
+  size-adjust: 103.37%;
+  ascent-override: 95.96%;
+  descent-override: 29.99%;
+  line-gap-override: 0%;
 }
 
 *,
@@ -90,6 +122,16 @@ a {
   text-decoration: none;
 }
 
+/* Addresses and editorial headings must still fit when readers enlarge text. */
+a[href^="mailto:"], .section-heading {
+  overflow-wrap: anywhere;
+}
+
+.contact-band__actions, .footer-links, .contact-copy, .about-think__copy,
+.about-think__board {
+  min-inline-size: 0;
+}
+
 button,
 input,
 textarea,
@@ -117,9 +159,18 @@ h2,
 h3,
 h4 {
   font-family: var(--serif);
-  font-weight: 400;
-  line-height: 0.98;
+  font-weight: 500;
+  line-height: 1.05;
   letter-spacing: 0;
+}
+
+strong, b {
+  font-weight: 600;
+}
+
+[lang|="zh"] {
+  font-family: var(--font-cjk);
+  font-weight: 500;
 }
 
 p:last-child {
@@ -496,7 +547,7 @@ body.nav-open .brand__mark {
   margin-bottom: 18px;
   color: var(--burgundy);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   text-transform: uppercase;
 }
@@ -535,7 +586,7 @@ body.nav-open .brand__mark {
   margin-bottom: 12px;
   color: var(--gold);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -763,7 +814,7 @@ a.media-frame:hover img,
   background: rgba(255, 253, 248, 0.94);
   content: "Learn more";
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   opacity: 0;
   text-transform: uppercase;
   transform: translateY(5px);
@@ -849,13 +900,13 @@ a.media-frame:hover img,
   flex-direction: column;
   font-family: var(--sans);
   font-size: 23px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .partner-wordmark--sensen small {
   color: var(--burgundy);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -898,7 +949,7 @@ a.media-frame:hover img,
 .partner-wordmark--vclub small {
   font-family: var(--sans);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 @keyframes marquee {
@@ -983,7 +1034,7 @@ a.media-frame:hover img,
   margin-bottom: 16px;
   color: var(--burgundy);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -1055,7 +1106,7 @@ a.media-frame:hover img,
   margin-bottom: 22px;
   color: var(--burgundy);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -1221,7 +1272,7 @@ a.media-frame:hover img,
   gap: 10px;
   padding-bottom: 5px;
   border-bottom: 1px solid currentColor;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .text-link:hover {
@@ -1529,7 +1580,7 @@ article:target .case-title {
   margin-top: 38px;
   color: var(--burgundy);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   grid-template-columns: auto minmax(50px, 1fr) auto;
   text-transform: uppercase;
 }
@@ -1602,7 +1653,7 @@ article:target .case-title {
   color: var(--white);
   background: var(--burgundy);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -2003,7 +2054,7 @@ article:target .case-title {
   margin-bottom: 16px;
   color: var(--burgundy);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -3072,7 +3123,7 @@ body.page--home.nav-open .site-header {
 .advantage-editorial__number {
   color: var(--burgundy);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .advantage-editorial__signal {
@@ -3164,7 +3215,7 @@ html.motion-ready .advantage-editorial__item:not(.is-visible) .advantage-editori
 .brand-exchange__status {
   color: rgba(24, 55, 46, 0.62);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -3235,14 +3286,14 @@ html.motion-ready .advantage-editorial__item:not(.is-visible) .advantage-editori
 .brand-lane__label > span {
   color: var(--burgundy);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .brand-lane__label h3 {
   margin: 0;
   font-family: var(--sans);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
   text-transform: uppercase;
 }
@@ -3312,7 +3363,7 @@ html.motion-ready .advantage-editorial__item:not(.is-visible) .advantage-editori
   bottom: 8px;
   color: var(--burgundy);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -3336,7 +3387,7 @@ html.motion-ready .advantage-editorial__item:not(.is-visible) .advantage-editori
   color: rgba(24, 55, 46, 0.46);
   background: rgba(255, 253, 248, 0.3);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
   text-transform: uppercase;
 }
@@ -3431,7 +3482,7 @@ html.motion-ready .advantage-editorial__item:not(.is-visible) .advantage-editori
   margin-bottom: 50px;
   color: #ead481;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -3469,7 +3520,7 @@ html.motion-ready .advantage-editorial__item:not(.is-visible) .advantage-editori
   margin-bottom: 54px;
   color: #ead481;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .home-service__icon {
@@ -3517,7 +3568,7 @@ html.motion-ready .advantage-editorial__item:not(.is-visible) .advantage-editori
   align-items: center;
   gap: 12px;
   color: var(--burgundy);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .text-link:hover {
@@ -3562,7 +3613,7 @@ html.motion-ready .advantage-editorial__item:not(.is-visible) .advantage-editori
 
 .selected-case__service {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -3596,7 +3647,7 @@ html.motion-ready .advantage-editorial__item:not(.is-visible) .advantage-editori
   padding-top: 16px;
   border-top: 1px solid currentColor;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -4047,15 +4098,18 @@ html.motion-ready .advantage-editorial__item:not(.is-visible) .advantage-editori
   --header-height: 68px;
   color: var(--home-charcoal);
   background: var(--home-canvas);
-  font-family: "Manrope Local", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-body);
 }
 
 .page--home h1,
 .page--home h2,
 .page--home h3,
-.page--home h4,
+.page--home h4 {
+  font-family: var(--font-display);
+}
+
 .page--home .brand {
-  font-family: "Manrope Local", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-body);
 }
 
 .page--home h1,
@@ -5724,7 +5778,7 @@ html.motion-ready .page--home .reveal:not(.is-visible) {
   color: var(--white);
   background: var(--burgundy);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -5862,7 +5916,7 @@ html.motion-ready .page--home .reveal:not(.is-visible) {
 .page--home .site-header:not(.is-scrolled) .nav-contact {
   color: var(--home-white) !important;
   border: 1px solid rgba(255, 255, 255, 0.42);
-  background: rgba(15, 74, 54, 0.2) !important;
+  background: rgba(15, 74, 54, 0.76) !important;
 }
 
 .page--home .nav-contact::after {
@@ -7205,8 +7259,8 @@ html.motion-ready .page--home .home-chapter__seal {
 /* Homepage scroll painting: one continuous living-ink vine from hero to footer */
 
 .page--home {
-  --home-display: "Bluu Next Local", Georgia, "Times New Roman", serif;
-  --home-serif-accent: "Instrument Serif Local", Georgia, "Times New Roman", serif;
+  --home-display: var(--font-display);
+  --home-serif-accent: var(--font-display);
 }
 
 .page.page--home {
@@ -7317,9 +7371,9 @@ html.motion-ready .page--home .home-chapter__seal {
   color: var(--home-white);
   font-family: var(--home-display);
   font-size: clamp(6.25rem, 8.2vw, 8.5rem);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0;
-  line-height: 0.82;
+  line-height: 0.9;
   text-wrap: normal;
 }
 
@@ -7331,8 +7385,9 @@ html.motion-ready .page--home .home-chapter__seal {
   max-width: 35ch;
   margin: 18px 0 0;
   color: rgba(255, 255, 255, 0.9);
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.65vw, 1.65rem);
+  font-weight: 500;
   line-height: 1.45;
 }
 
@@ -7458,7 +7513,7 @@ html.no-js .home-scroll-vine { display: none; }
   max-width: none;
   font-family: var(--home-display);
   font-size: clamp(2rem, 3.8vw, 3.2rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0;
   line-height: 1.18;
 }
@@ -7472,7 +7527,7 @@ html.no-js .home-scroll-vine { display: none; }
   font-family: var(--home-display);
   font-size: 1.22em;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0;
   line-height: 1.02;
 }
@@ -7589,7 +7644,7 @@ html.no-js .home-scroll-vine { display: none; }
   max-width: 16ch;
   font-family: var(--home-display);
   font-size: clamp(1.65rem, 2.45vw, 2.35rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0;
   line-height: 1.08;
 }
@@ -7676,7 +7731,7 @@ html.no-js .home-scroll-vine { display: none; }
   }
 
   .page--home .hero__content .lede {
-    font-size: 1.1rem;
+    font-size: 1.45rem;
   }
 
   .page--home .market-direction,
@@ -7746,7 +7801,7 @@ html.no-js .home-scroll-vine { display: none; }
   .page--home .hero__content .lede {
     max-width: 24ch;
     margin-top: 14px;
-    font-size: 1rem;
+    font-size: 1.4rem;
   }
 
   .page--home .hero__actions {
@@ -7786,7 +7841,8 @@ html.no-js .home-scroll-vine { display: none; }
   }
 
   .page--home .home-chapter__title strong {
-    font-size: 1.16em;
+    font-size: 1.12em;
+    letter-spacing: -0.015em;
   }
 
   .page--home .advantage-editorial__item h3,
@@ -7858,7 +7914,7 @@ html.no-js .home-scroll-vine { display: none; }
 
   .page--home .hero__content .lede {
     max-width: 22ch;
-    font-size: 0.94rem;
+    font-size: 1.375rem;
   }
 
   .page--home .hero__actions {

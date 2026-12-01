@@ -14,7 +14,7 @@
   const setHeaderState = () => {
     if (!header) return;
     const threshold = body.classList.contains("page--home") ? 16 : 18;
-    header.classList.toggle("is-scrolled", window.scrollY > threshold);
+    header.classList.toggle("is-scrolled", header.hasAttribute("data-solid-header") || window.scrollY > threshold);
   };
 
   const closeDropdowns = (except = null) => {
