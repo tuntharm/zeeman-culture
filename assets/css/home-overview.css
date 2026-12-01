@@ -19,8 +19,9 @@ body.page--home .brand-exchange__caption::before { flex:0 0 36px; height:1px; ma
 .page--home .brand-lane__item .partner-mark--lotus-realm,
 .page--home .brand-lane__item .partner-mark--dangs { filter:brightness(0); }
 .page--home .brand-lane__item .partner-wordmark { position:static; inset:auto; color:inherit; font-size:19px; line-height:1.25; text-align:center; white-space:normal; }
-.page--home .brand-lane__item .partner-wordmark--sen-sen { font-size:25px; font-weight:600; letter-spacing:.06em; }
-.partner-wordmark--sen-sen small { display:block; margin-top:5px; font-size:11px; font-weight:500; letter-spacing:.18em; }
+.page--home .brand-lane__item:has(.partner-mark--avatar) { padding-block:10px; }
+.page--home .brand-lane__item .partner-mark--avatar { width:72px; height:72px; }
+.page--home .brand-lane__item .partner-mark--detailed { width:80px; height:80px; max-height:80px; }
 .page--home .brand-lane__item .partner-wordmark--azuki-room { font-family:var(--font-display); font-size:20px; letter-spacing:.06em; }
 .home-cases > .section-shell, .home-founders > .section-shell { position:relative; z-index:4; padding-right:24px; }
 .home-cases, .home-founders { background:var(--home-canvas); color:var(--home-forest); }
@@ -69,6 +70,8 @@ body.page--home .brand-exchange__caption::before { flex:0 0 36px; height:1px; ma
   .page--home .brand-exchange__heading { padding-block:16px; }
   .brand-exchange__caption { font-size:12px; max-width:none; }
   .page--home .brand-lane__item img { max-width:150px; max-height:64px; }
+  .page--home .brand-lane__item .partner-mark--avatar { width:64px; height:64px; }
+  .page--home .brand-lane__item .partner-mark--detailed { width:70px; height:70px; max-height:70px; }
   .page--home .brand-lane__group .brand-lane__item { flex-basis:200px; width:200px; min-height:104px; padding:20px 24px; }
   .page--home .brand-lane__group .brand-lane__item:has(.partner-mark--platapian) { padding:8px 10px; }
   .page--home .brand-lane__item .partner-mark--platapian { max-height:74px; }

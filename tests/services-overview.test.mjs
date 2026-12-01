@@ -196,6 +196,18 @@ test("brand rows contain all 17 distinct entries in the approved market order", 
     assert.deepEqual(home(node).find("[data-brand]").map((_, entry) => home(entry).attr("data-brand")).get(), expected[index]);
   });
   assert.match(normalize(home("#partners").text()), /Selected agency and creator-network collaborations\./);
+  for (const name of ["HAZZYS", "bixdo / 倍至", "Patara Wimbledon", "Sen Sen Noodle Bar", "Belly Bliss", "Flying Fat Sheep"]) {
+    const mark = groups.find(`img[alt="${name}"]`);
+    assert.equal(mark.length, 1, name);
+    assert.match(mark.attr("src"), /-v2\.webp$/);
+  }
+  for (const group of groups.toArray()) {
+    const original = home(group);
+    const duplicate = original.next('[aria-hidden="true"]');
+    assert.deepEqual(duplicate.find("img").map((_, el) => home(el).attr("src")).get(),
+      original.find("img").map((_, el) => home(el).attr("src")).get(), "The repeat uses the same artwork");
+    assert.equal(duplicate.find("a, button, [tabindex='0']").length, 0);
+  }
   const azuki = home('[data-brand="azuki-room"]').filter((_, node) => !home(node).closest('[aria-hidden="true"]').length);
   assert.ok(azuki.find("img").length === 1 || azuki.is("[data-logo-fallback]"), "Azuki uses verified artwork or an explicitly marked brand-name fallback");
   assert.doesNotMatch(azuki.text(), /紅豆|红豆/);
