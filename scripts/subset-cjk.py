@@ -67,7 +67,7 @@ def public_markup(root):
             import { composeHomeOverview } from './lib/home-overview.mjs';
             import { maintenancePage, renderPage } from './lib/site.mjs';
             const read = file => readFileSync(file, 'utf8');
-            const home = composeHomeOverview(read('index.html'), read('work/index.html'));
+            const home = composeHomeOverview(read('index.html'));
             const pages = {maintenance: maintenancePage(read('contact/index.html'))};
             for (const path of ['/', '/not-found/'])
                 pages[path] = renderPage(path, [], {home}, {journalEnabled: false}).html;

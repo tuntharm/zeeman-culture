@@ -8,7 +8,7 @@ import { PAUSED_SECTIONS } from "../lib/features.mjs";
 test("public page metadata and sitemap agree on the primary domain", async () => {
   for (const [path, html] of [
     ["/", templates.home],
-    ...await Promise.all(["about", "contact", "privacy"].map(async name =>
+    ...await Promise.all(["about", "contact", "privacy", "work", "services"].map(async name =>
       [`/${name}/`, await readFile(`dist/${name}/index.html`, "utf8")],
     )),
   ]) {

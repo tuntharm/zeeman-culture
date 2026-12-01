@@ -21,16 +21,11 @@ const readHtml = async (path) => {
 };
 const servicesHtml = await readHtml("services/index.html");
 const homeSource = await readFile("index.html", "utf8");
-const workSource = await readFile("work/index.html", "utf8");
-const workHtml = decorate(workSource, false, []);
+const workHtml = await readFile("dist/work/index.html", "utf8");
 const services = load(servicesHtml);
 const work = load(workHtml);
-const templates = { home: composeHomeOverview(homeSource, workSource) };
+const templates = { home: composeHomeOverview(homeSource) };
 const home = load(renderPage("/", [], templates, { journalEnabled: false, pausedSections: [] }).html);
-
-function caseWithTitle($, title, selector = ".case-card") {
-  return $(selector).filter((_, node) => normalize($(node).find("h2, h3").first().text()) === title);
-}
 
 function expectServiceDestination(href, expectedService, expectedHash) {
   assert.ok(href, "The destination must be a real link");
@@ -102,67 +97,38 @@ test("Instagram and Rednote cases remain distinct, with bixdo kept as an unquant
   assert.doesNotMatch(normalize(influencer.find("#hazzys-instagram").text()), /(?:all|100%\s+of)\s+posts\s+(?:above|over)\s+1,?000\s+likes/i);
 });
 
-test("directory has nine records and five Influencer, two Social, four Offline memberships", () => {
-  const cards = work(".case-grid > .case-card");
-  assert.equal(cards.length, 9);
-  const counts = Object.fromEntries(["influencer", "social", "offline"].map((category) => [
-    category,
-    cards.filter((_, node) => (work(node).attr("data-case-category") || "").split(/\s+/).includes(category)).length,
-  ]));
-  assert.deepEqual(counts, { influencer: 5, social: 2, offline: 4 });
-  assert.equal(caseWithTitle(work, "bixdo").length, 0, "bixdo is not a full case record");
-  for (const [title, id] of [["Hazzys", "hazzys"], ["Joybuy", "joybuy"]]) {
-    const card = caseWithTitle(work, title);
-    assert.equal(card.length, 1, `One shared directory record for ${title}`);
-    const links = card.find("a[href]").map((_, node) => work(node).attr("href")).get();
-    for (const [service, hash] of [["influencer-marketing", `${id}-instagram`], ["offline-activations", id]]) {
-      const link = links.find((href) => new URL(href, "https://example.test").hash === `#${hash}`);
-      expectServiceDestination(link, service, hash);
-    }
-    assert.match(card.find(".case-card__body").text(), /offline/i, `${title} retains an explicit Offline label`);
+test("the directory groups published stories by the four client industries", () => {
+  const expected = { Hospitality: 4, Retail: 2, Fashion: 1, "Cultural Projects": 2 };
+  const directory = work("[data-industry-directory]");
+  assert.equal(directory.find("[data-case-slug]").length, 9);
+  for (const [industry, count] of Object.entries(expected)) {
+    const section = directory.find("section[data-industry]").filter((_, node) =>
+      work(node).find("h2, h3").first().text().includes(industry));
+    assert.equal(section.length, 1, industry);
+    assert.equal(section.find("[data-case-slug]").length, count, industry);
   }
+  assert.equal(directory.find('[data-case-slug="bixdo"]').length, 0);
 });
 
-test("composed homepage carousel reuses the four directory phone compositions and ends with the Cases directory", () => {
+test("homepage features the four approved case compositions and the directory link", () => {
   const rail = home("#cases [data-cases-rail]");
-  assert.equal(rail.length, 1);
   const cards = rail.find(".case-card");
-  const expected = ["Khao So-i", "Sen Sen", "Azuki Room", "Lotus Realm"];
-  assert.deepEqual(cards.map((_, node) => normalize(home(node).find("h3").first().text())).get(), expected);
-  for (const title of expected) {
-    const original = caseWithTitle(work, title);
-    const copy = caseWithTitle(home, title, "#cases .case-card");
-    assert.equal(copy.find("h2").length, 0, `${title} fits the homepage heading hierarchy`);
-    assert.equal(copy.hasClass("reveal"), false, `${title} does not rely on an offscreen reveal observer`);
-    assert.equal(copy.find(".case-card__media--phones img").length, 2, title);
-    assert.deepEqual(
-      copy.find(".case-card__media img").map((_, node) => home(node).attr("src")).get(),
-      original.find(".case-card__media img").map((_, node) => work(node).attr("src")).get(),
-      `${title} uses the existing artwork`,
-    );
-    assert.equal(normalize(copy.find(".home-case__result").text()), normalize(original.find(".case-card__body > p:has(strong)").text()), `${title} preserves the directory result`);
-    assert.ok(normalize(copy.find(".case-card__body > p").first().text()).length < normalize(original.find(".case-card__body > p").first().text()).length, `${title} uses a concise homepage introduction`);
-    assert.equal(copy.find(".case-card__meta span").length, 1, `${title} has one category label`);
-    assert.equal(copy.find(".kicker").length, 0, `${title} avoids a redundant result label`);
-    for (const href of copy.find("a[href]").map((_, node) => home(node).attr("href")).get()) {
-      const url = new URL(href, "https://example.test");
-      expectServiceDestination(href, title === "Lotus Realm" ? "social-media-management" : "influencer-marketing", url.hash.slice(1));
-    }
-  }
-  assert.equal(rail.find(".home-cases__all").length, 1);
+  const expected = ["khao-soi", "sen-sen", "azuki-room", "lotus-realm"];
+  assert.deepEqual(cards.map((_, el) => normalize(home(el).find("h3").text())).get(),
+    ["Khao So-i", "Sen Sen", "Azuki Room", "Lotus Realm"]);
+  expected.forEach((slug, i) => {
+    const card = cards.eq(i);
+    const directoryCard = work(`[data-case-slug="${slug}"]`);
+    assert.equal(directoryCard.length, 1);
+    const artwork = el => el.find("img").toArray().map(node => node.attribs.src);
+    assert.equal(artwork(card).length, 2);
+    assert.deepEqual(artwork(card), artwork(directoryCard));
+    assert.ok(card.find(`a[href="/work/${slug}/"]`).length, slug);
+    assert.equal(card.hasClass("reveal"), false);
+    assert.ok(normalize(card.find(".home-case__result").text()), slug);
+  });
   assert.equal(rail.find('a.home-cases__all[href="/work/"], .home-cases__all a[href="/work/"]').length, 1);
-  assert.equal(rail.children().last().hasClass("home-cases__all"), true, "The final card links to all cases");
-});
-
-test("carousel composition rejects missing or duplicated source cases", () => {
-  const missing = load(workSource);
-  caseWithTitle(missing, "Khao So-i").remove();
-  assert.throws(() => composeHomeOverview(homeSource, missing.html()), "A missing case cannot silently produce an incomplete carousel");
-
-  const duplicate = load(workSource);
-  const original = caseWithTitle(duplicate, "Khao So-i");
-  original.parent().append(original.clone());
-  assert.throws(() => composeHomeOverview(homeSource, duplicate.html()), "A duplicate case cannot silently select ambiguous content");
+  assert.equal(rail.children().last().hasClass("home-cases__all"), true);
 });
 
 test("homepage presents the approved section order, both founder destinations and no paused editorial links", async () => {
@@ -196,7 +162,7 @@ test("brand rows contain all 17 distinct entries in the approved market order", 
     assert.deepEqual(home(node).find("[data-brand]").map((_, entry) => home(entry).attr("data-brand")).get(), expected[index]);
   });
   assert.match(normalize(home("#partners").text()), /Selected agency and creator-network collaborations\./);
-  for (const name of ["HAZZYS", "bixdo / 倍至", "Patara Wimbledon", "Sen Sen Noodle Bar", "Belly Bliss", "Flying Fat Sheep"]) {
+  for (const name of ["HAZZYS", "bixdo / 倍至", "The Azuki Room", "Patara Wimbledon", "Sen Sen Noodle Bar", "Belly Bliss", "Flying Fat Sheep"]) {
     const mark = groups.find(`img[alt="${name}"]`);
     assert.equal(mark.length, 1, name);
     assert.match(mark.attr("src"), /-v2\.webp$/);
@@ -209,7 +175,8 @@ test("brand rows contain all 17 distinct entries in the approved market order", 
     assert.equal(duplicate.find("a, button, [tabindex='0']").length, 0);
   }
   const azuki = home('[data-brand="azuki-room"]').filter((_, node) => !home(node).closest('[aria-hidden="true"]').length);
-  assert.ok(azuki.find("img").length === 1 || azuki.is("[data-logo-fallback]"), "Azuki uses verified artwork or an explicitly marked brand-name fallback");
+  assert.equal(azuki.find("img").attr("src"), "/assets/brand/partners/azuki-v2.webp");
+  assert.equal(azuki.attr("href"), "/work/azuki-room/");
   assert.doesNotMatch(azuki.text(), /紅豆|红豆/);
   const linkable = new Set(["hazzys", "joybuy", "dram5", "lotus-realm", "azuki-room", "khao-soi", "sen-sen"]);
   groups.find("[data-brand]").each((_, node) => {

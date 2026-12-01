@@ -24,6 +24,12 @@
   };
   const restore = () => {
     const url = new URL(location.href);
+    // Browsers retain fragments on the old category redirects. Resolve the
+    // original activity here because URL fragments never reach the server.
+    if (Object.hasOwn(legacyCases, url.hash)) {
+      location.replace("/work/" + legacyCases[url.hash]);
+      return;
+    }
     const hashPanel = panelForHash(url.hash);
     const requested = url.searchParams.get('service');
     const name = hashPanel?.dataset.servicePanel || (names.includes(requested) ? requested : names[0]);
@@ -70,6 +76,13 @@
     tabs[next].focus();
     tabs[next].click();
   });
+  const legacyCases = {
+    '#khao-soi': 'khao-soi/', '#sen-sen': 'sen-sen/', '#azuki-room': 'azuki-room/',
+    '#lotus-realm': 'lotus-realm/', '#dram5': 'dram5/',
+    '#hazzys': 'hazzys/#offline', '#hazzys-instagram': 'hazzys/#instagram',
+    '#joybuy': 'joybuy/#offline', '#joybuy-instagram': 'joybuy/#instagram',
+    '#zoey-filigree': 'zoey-filigree/', '#fluid-civilization': 'fluid-civilization/',
+  };
   addEventListener('popstate', restore);
   addEventListener('hashchange', restore);
   restore();

@@ -71,6 +71,8 @@ class SiteContract(unittest.TestCase):
                 url = urlsplit(ref)
                 if url.scheme or url.netloc or not url.path.startswith('/'): continue
                 target = ROOT / unquote(url.path.lstrip('/'))
+                if url.path.startswith('/work/') and url.path != '/work/':
+                    target = ROOT / 'dist' / unquote(url.path.lstrip('/'))
                 if target.is_dir(): target /= 'index.html'
                 with self.subTest(page=str(path.relative_to(ROOT)), ref=ref):
                     self.assertTrue(target.is_file(), 'Missing local destination')

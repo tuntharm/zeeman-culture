@@ -3,10 +3,12 @@ import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { decorate, maintenancePage } from "../lib/site.mjs";
 import { composeHomeOverview } from "../lib/home-overview.mjs";
+import { cases } from "../lib/cases.mjs";
+import { renderCase, renderDirectory } from "../lib/case-views.mjs";
 import { JOURNAL_ENABLED, PAUSED_SECTIONS } from "../lib/features.mjs";
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 const templates = {
-  home: composeHomeOverview(await readFile("index.html", "utf8"), await readFile("work/index.html", "utf8")),
+  home: composeHomeOverview(await readFile("index.html", "utf8")),
   journal: await readFile("journal/index.html", "utf8"),
   article: await readFile(
     "journal/translation-beyond-language/index.html",
@@ -31,6 +33,14 @@ for (const item of [
   "sitemap.xml",
 ])
   await cp(item, `dist/${item}`, { recursive: true });
+const workShell = await readFile("work/index.html", "utf8");
+const publishedCases = cases.filter(record => record.status === "published");
+await writeFile("dist/work/index.html", renderDirectory(workShell));
+for (const record of publishedCases) {
+  const folder = `dist/work/${record.slug}`;
+  await mkdir(folder, { recursive: true });
+  await writeFile(`${folder}/index.html`, renderCase(workShell, record));
+}
 async function decorateDir(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const p = `${dir}/${entry.name}`;
@@ -51,7 +61,9 @@ for (const path of PAUSED_SECTIONS) {
 const sitemap = await readFile("dist/sitemap.xml", "utf8");
 await writeFile(
   "dist/sitemap.xml",
-  sitemap.replace(/\s*<url>\s*<loc>https:\/\/www\.zeemanculture\.com(\/[^<]*)<\/loc>\s*<\/url>/g, (entry, path) =>
+  sitemap.replace("</urlset>", publishedCases.map(({slug}) =>
+    `  <url><loc>https://www.zeemanculture.com/work/${slug}/</loc></url>\n`).join("") + "</urlset>")
+    .replace(/\s*<url>\s*<loc>https:\/\/www\.zeemanculture\.com(\/[^<]*)<\/loc>\s*<\/url>/g, (entry, path) =>
     PAUSED_SECTIONS.some((p) => path.startsWith(p)) ? "" : entry,
   ),
 );

@@ -22,7 +22,6 @@ body.page--home .brand-exchange__caption::before { flex:0 0 36px; height:1px; ma
 .page--home .brand-lane__item:has(.partner-mark--avatar) { padding-block:10px; }
 .page--home .brand-lane__item .partner-mark--avatar { width:72px; height:72px; }
 .page--home .brand-lane__item .partner-mark--detailed { width:80px; height:80px; max-height:80px; }
-.page--home .brand-lane__item .partner-wordmark--azuki-room { font-family:var(--font-display); font-size:20px; letter-spacing:.06em; }
 .home-cases > .section-shell, .home-founders > .section-shell { position:relative; z-index:4; padding-right:24px; }
 .home-cases, .home-founders { background:var(--home-canvas); color:var(--home-forest); }
 .home-overview__heading { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:30px; }
