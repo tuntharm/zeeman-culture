@@ -15,15 +15,12 @@ Original filenames refer to the supplied Downloads files. Crop bounds are source
 | Patara Wimbledon | UK & local brands | `Image_20261129212410_9_3.jpg` | 144, 142, 965, 971 | `patara-wimbledon-v2.webp` |
 | Sen Sen Noodle Bar | UK & local brands | `Image_20261129210634_2_3.png` | 208, 777, 790, 790 | `sen-sen-v2.webp` |
 | Flying Fat Sheep | UK & local brands | `Image_20261129210636_3_3.jpg` | 208, 777, 790, 790 | `flying-fat-sheep-v2.webp` |
+| cha yan | UK & local brands | `Image_20261201153429_27_3.jpg` | 71, 650, 1064, 1064 | `cha-yan-v2.webp` |
 
 The source profile screenshots are 1206 × 2622. The Patara source is 1254 × 1254. The Sen Sen noodle illustration and the Patara Wimbledon figure identify separate businesses. Belly Bliss and Flying Fat Sheep are approved for the strip. Their case pages await campaign material.
 
 Tharm confirmed that the supplied black-and-cream “Azuki” badge is The Azuki Room. It links to the Hospitality case.
 
-## Mark held for review
-
-| Name visible in artwork | Original filename | Crop bounds | Review derivative | Decision needed |
-| --- | --- | --- | --- | --- |
-| cha yan | `Image_20261201153429_27_3.jpg` | 71, 650, 1064, 1064 | `cha-yan-v2.webp` | Confirm the public display name and collaboration lane before adding a strip entry. |
+Tharm placed cha yan in the UK & local brands row on 2 December 2026. It has no case page, so its logo is not linked.
 
 Local review derivatives and the laptop and phone treatment boards are under `output/zeeman-release/logo-review/`. The boards show the six assets originally selected in Phase 2 on the page background and on an outlined white tile. The website uses the unboxed treatment. The comparison shows badges at 72 CSS pixels on laptop and 64 on phone, with Sen Sen and Flying Fat Sheep at 80 and 70 pixels for their finer illustration detail.

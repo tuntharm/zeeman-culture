@@ -139,10 +139,10 @@ test("homepage presents the approved section order, both founder destinations an
   assert.equal(home('#journal, a[href^="/journal"], a[href^="/studio"]').length, 0);
 });
 
-test("brand rows contain all 17 distinct entries in the approved market order", () => {
+test("brand rows contain all 18 distinct entries in the approved market order", () => {
   const expected = [
     ["hazzys", "joybuy", "jd", "moutai", "trip-com", "bixdo", "tcl"],
-    ["dram5", "lotus-realm", "azuki-room", "bellybliss", "khao-soi", "patara", "sen-sen", "platapian", "dangs", "flying-fat-sheep"],
+    ["dram5", "lotus-realm", "azuki-room", "bellybliss", "khao-soi", "patara", "sen-sen", "platapian", "dangs", "flying-fat-sheep", "cha-yan"],
   ];
   const groups = home("#partners .brand-lane__group").filter((_, node) => home(node).attr("aria-hidden") !== "true");
   assert.equal(groups.length, 2);
@@ -150,7 +150,7 @@ test("brand rows contain all 17 distinct entries in the approved market order", 
     assert.deepEqual(home(node).find("[data-brand]").map((_, entry) => home(entry).attr("data-brand")).get(), expected[index]);
   });
   assert.match(normalize(home("#partners").text()), /Selected agency and creator-network collaborations\./);
-  for (const name of ["HAZZYS", "bixdo / 倍至", "The Azuki Room", "Patara Wimbledon", "Sen Sen Noodle Bar", "Belly Bliss", "Flying Fat Sheep"]) {
+  for (const name of ["HAZZYS", "bixdo / 倍至", "The Azuki Room", "Patara Wimbledon", "Sen Sen Noodle Bar", "Belly Bliss", "Flying Fat Sheep", "cha yan"]) {
     const mark = groups.find(`img[alt="${name}"]`);
     assert.equal(mark.length, 1, name);
     assert.match(mark.attr("src"), /-v2\.webp$/);
