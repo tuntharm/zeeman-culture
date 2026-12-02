@@ -30,6 +30,11 @@
       location.replace("/work/" + legacyCases[url.hash]);
       return;
     }
+    if (['#instagram', '#rednote', '#bixdo'].includes(url.hash)) {
+      url.searchParams.set('service', 'influencer-marketing');
+      url.hash = 'service-influencer-marketing';
+      history.replaceState(null, '', url);
+    }
     const hashPanel = panelForHash(url.hash);
     const requested = url.searchParams.get('service');
     const name = hashPanel?.dataset.servicePanel || (names.includes(requested) ? requested : names[0]);

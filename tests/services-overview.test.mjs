@@ -72,29 +72,17 @@ test("Services is one document with three readable panels and valid accessible r
   });
 });
 
-test("Instagram and Rednote cases remain distinct, with bixdo kept as an unquantified service example", () => {
-  const influencer = services("#service-influencer-marketing");
-  assert.equal(influencer.find("#instagram").length, 1);
-  assert.equal(influencer.find("#rednote").length, 1);
-  for (const id of ["hazzys-instagram", "joybuy-instagram", "bixdo"]) {
-    assert.equal(influencer.find(`#${id}`).length, 1, `${id} is present`);
-    assert.equal(influencer.find(`#${id}`).closest("#instagram").length, 1, `${id} is in Instagram`);
-  }
-  for (const id of ["khao-soi", "sen-sen", "azuki-room"]) {
-    assert.equal(influencer.find(`#${id}`).length, 1, `${id} is present`);
-    assert.equal(influencer.find(`#${id}`).closest("#rednote").length, 1, `${id} is in Rednote`);
-  }
-  const bixdo = influencer.find("#bixdo");
-  assert.match(bixdo.text(), /bixdo|倍至/i);
-  assert.doesNotMatch(bixdo.text(), /\b(?:views|likes|saves|reach|results?)\b|\d+\s*%/i);
-  assert.equal(bixdo.find('a[href=""], a[href="#"]').length, 0);
-  for (const id of ["hazzys", "joybuy", "zoey-filigree", "fluid-civilization"]) {
-    assert.equal(services(`#service-offline-activations #${id}`).length, 1, `Keep Offline #${id}`);
-  }
-  for (const id of ["dram5", "lotus-realm"]) {
-    assert.equal(services(`#service-social-media-management #${id}`).length, 1, `Keep Social #${id}`);
-  }
-  assert.doesNotMatch(normalize(influencer.find("#hazzys-instagram").text()), /(?:all|100%\s+of)\s+posts\s+(?:above|over)\s+1,?000\s+likes/i);
+test("Services explains three methods and keeps client case material in Cases", () => {
+  serviceSlugs.forEach((slug, i) => {
+    const panel = services(`#service-${slug}`);
+    assert.equal(panel.find("ol > li").length, [3, 2, 3][i], slug);
+    assert.ok(panel.find("h2").length, slug);
+  });
+  assert.equal(services("#service-influencer-marketing #creator-network").length, 1);
+  assert.match(services("#creator-network").text(), /V Club/i);
+  assert.equal(services('main a[href^="/work/"], main .case-card').length, 0);
+  assert.doesNotMatch(services("main").text(), /Khao So-i|Sen Sen|Azuki Room|HAZZYS|Joybuy|Lotus Realm|DRAM5|bixdo|Zoey Filigree|Fluid Civilization/i);
+  assert.equal(services('main a[href="/contact/"]').length, 1);
 });
 
 test("the directory groups published stories by the four client industries", () => {
@@ -233,7 +221,7 @@ test("local HTTP redirects and rendered routes agree with the built Services doc
     "The API homepage uses the built carousel template",
   );
   for (const slug of serviceSlugs) {
-    for (const suffix of ["", "/"]) {
+    for (const suffix of ["", "/", "/index", "/index.html"]) {
       const response = await fetch(`${origin}/services/${slug}${suffix}`, { redirect: "manual" });
       assert.equal(response.status, 308, `${slug}${suffix}`);
       const destination = new URL(response.headers.get("location"), origin);

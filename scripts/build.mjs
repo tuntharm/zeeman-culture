@@ -27,12 +27,15 @@ for (const item of [
   "about",
   "contact",
   "privacy",
-  "services",
   "work",
   "robots.txt",
   "sitemap.xml",
 ])
   await cp(item, `dist/${item}`, { recursive: true });
+// The old category sources are retained as evidence. The public category URLs
+// redirect to the three tabs in this one Services document.
+await mkdir("dist/services", { recursive: true });
+await cp("services/index.html", "dist/services/index.html");
 const workShell = await readFile("work/index.html", "utf8");
 const publishedCases = cases.filter(record => record.status === "published");
 await writeFile("dist/work/index.html", renderDirectory(workShell));

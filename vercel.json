@@ -91,6 +91,16 @@
       "permanent": true
     },
     {
+      "source": "/services/:category(influencer-marketing|social-media-management|offline-activations)/index",
+      "destination": "/services/?service=:category",
+      "permanent": true
+    },
+    {
+      "source": "/services/:category(influencer-marketing|social-media-management|offline-activations)/index.html",
+      "destination": "/services/?service=:category",
+      "permanent": true
+    },
+    {
       "source": "/services/influencer-marketing/",
       "destination": "/services/?service=influencer-marketing",
       "permanent": true

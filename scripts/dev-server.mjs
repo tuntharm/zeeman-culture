@@ -44,7 +44,7 @@ http
     }
     const url = new URL(req.url, "http://localhost");
     const path = url.pathname;
-    const legacyService = path.match(/^\/services\/(influencer-marketing|social-media-management|offline-activations)\/?$/);
+    const legacyService = path.match(/^\/services\/(influencer-marketing|social-media-management|offline-activations)(?:\/index(?:\.html)?)?\/?$/);
     if (legacyService) {
       url.searchParams.set("service", legacyService[1]);
       res.writeHead(308, { Location: "/services/?" + url.searchParams.toString() });
