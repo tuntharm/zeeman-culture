@@ -360,3 +360,9 @@ body.page--home .service-cards .home-service-card:focus-visible { outline:2px so
   .home-service-card__lead { font-size:13px; }
   .home-service-card__cta { margin-top:4px; font-size:12.5px; }
 }
+
+/* Laptop and up: the hero tagline stays on one line. Phones still wrap. */
+@media (min-width:821px) {
+  body.page--home .hero__message { max-width:none; }
+  body.page--home .hero__content .lede { max-width:none; white-space:nowrap; }
+}
