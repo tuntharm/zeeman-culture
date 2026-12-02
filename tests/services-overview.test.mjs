@@ -108,7 +108,8 @@ test("homepage features the four approved case compositions and the directory li
     const card = cards.eq(i);
     const directoryCard = work(`[data-case-slug="${slug}"]`);
     assert.equal(directoryCard.length, 1);
-    const artwork = el => el.find("img").toArray().map(node => node.attribs.src);
+    // Compare the case artwork; directory cards also carry the client's logo.
+    const artwork = el => el.find(".case-card__media img").toArray().map(node => node.attribs.src);
     assert.equal(artwork(card).length, 2);
     assert.deepEqual(artwork(card), artwork(directoryCard));
     assert.ok(card.find(`a[href="/work/${slug}/"]`).length, slug);

@@ -6,16 +6,19 @@
 [data-service-tab="influencer-marketing"],
 [data-service-panel="influencer-marketing"] {
   --service-tint: var(--tint-mint);
+  --service-mark: #a8d2ba;
 }
 
 [data-service-tab="social-media-management"],
 [data-service-panel="social-media-management"] {
   --service-tint: var(--tint-butter);
+  --service-mark: #e9cf86;
 }
 
 [data-service-tab="offline-activations"],
 [data-service-panel="offline-activations"] {
   --service-tint: var(--tint-rose);
+  --service-mark: #e4b6ae;
 }
 
 .services-intro {
@@ -66,6 +69,10 @@
   width: clamp(104px, 10vw, 140px);
   aspect-ratio: 1;
   margin: 0 0.5rem 0.4rem 0;
+  /* The turning ring's square box would poke past a phone screen's edge;
+     its lettering sits inside the circle, so clip to that. */
+  overflow: hidden;
+  border-radius: 50%;
 }
 
 .services-seal__ring {
@@ -241,19 +248,24 @@
   font-size: 0.92em;
 }
 
-/* The approach card carries the service colour. */
+/* The approach card carries the service colour. Each step is a cream card
+   with its circled number, a line icon and one highlighted phrase. On reveal
+   the steps arrive in order: card, number, icon drawn, phrase highlighted,
+   then the arrow into the next step. */
 .method-approach {
-  padding: clamp(1.6rem, 3.4vw, 3rem) clamp(1.4rem, 3.4vw, 3rem) clamp(1.8rem, 3.6vw, 3.2rem);
+  padding: clamp(1.5rem, 3vw, 2.7rem) clamp(1.3rem, 3vw, 2.7rem) clamp(1.7rem, 3.2vw, 2.9rem);
   background: var(--service-tint);
 }
 
 .method-approach > .service-label {
-  margin-bottom: clamp(1.4rem, 2.6vw, 2.2rem);
+  margin-bottom: clamp(1.3rem, 2.4vw, 2rem);
 }
 
 .method-list {
-  --step-size: clamp(64px, 6vw, 84px);
-  --step-gap: clamp(1.5rem, 3.4vw, 3.4rem);
+  --step-size: clamp(54px, 4.6vw, 70px);
+  --step-gap: clamp(2rem, 4.4vw, 4.2rem);
+  --step-pad: clamp(1.15rem, 2vw, 1.8rem);
+  --step-card: #fffdf8;
   counter-reset: method-step;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -270,6 +282,14 @@
 .method-list > li {
   position: relative;
   min-width: 0;
+  padding: var(--step-pad);
+  background: var(--step-card);
+  box-shadow:
+    0 1px 0 rgba(14, 47, 36, 0.06),
+    0 14px 30px -22px rgba(14, 47, 36, 0.45);
+  transition:
+    translate 450ms var(--ease-out),
+    box-shadow 450ms var(--ease-out);
 }
 
 .method-list > li::before {
@@ -279,34 +299,51 @@
   place-items: center;
   width: var(--step-size);
   height: var(--step-size);
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.1rem;
   border: 1.5px solid var(--burgundy);
   border-radius: 50%;
-  background: rgba(255, 253, 248, 0.6);
+  background: var(--step-card);
   color: var(--burgundy);
   font: 500 calc(var(--step-size) * 0.42)/1 var(--font-display);
   font-variant-numeric: lining-nums;
+  transition:
+    background-color 350ms ease,
+    color 350ms ease;
 }
 
-.method-list--pair > li + li {
-  padding-left: var(--step-gap);
-  border-left: 1px solid rgba(24, 55, 46, 0.2);
+.method-step__icon {
+  position: absolute;
+  top: var(--step-pad);
+  right: var(--step-pad);
+  width: clamp(40px, 3.7vw, 54px);
+  height: clamp(40px, 3.7vw, 54px);
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink-deep);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    stroke 350ms ease,
+    transform 500ms var(--ease-out);
 }
 
-.method-list--pair {
-  gap: 0;
+.method-step__icon .is-accent {
+  stroke: var(--burgundy);
 }
 
-.method-list--pair > li:first-child {
-  padding-right: var(--step-gap);
+.method-step__icon .is-solid {
+  fill: var(--step-card);
 }
 
-/* A short drawn arrow between each circled number and the next. */
+/* A drawn arrow crosses the gap into each following step. It belongs to the
+   step it points at, so it paints above the card it starts from. */
 .method-step__link {
   position: absolute;
-  top: calc(var(--step-size) / 2 - 24px);
-  left: calc((var(--step-size) + 100% + var(--step-gap)) / 2 - 60px);
-  width: 120px;
+  z-index: 1;
+  top: calc(var(--step-pad) + var(--step-size) / 2 - 17px);
+  right: calc(100% - 14px);
+  width: calc(var(--step-gap) + 28px);
   height: 34px;
   overflow: visible;
   fill: none;
@@ -317,14 +354,36 @@
   pointer-events: none;
 }
 
+/* The two social approaches work together: a plus sits between them. */
+.method-list--pair > li + li::after {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--step-pad) + var(--step-size) / 2 - 18px);
+  right: calc(100% + var(--step-gap) / 2 - 18px);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  content: "+";
+  border: 1.5px solid var(--burgundy);
+  border-radius: 50%;
+  background: var(--step-card);
+  color: var(--burgundy);
+  font: 400 1.35rem/1 var(--font-body);
+}
+
 .method-list h3,
 .creator-network h3 {
   margin: 0 0 0.6rem;
-  font-size: clamp(1.65rem, 2.35vw, 2.3rem);
+  font-size: clamp(1.55rem, 2.15vw, 2.15rem);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+.creator-network h3 {
+  font-size: clamp(1.65rem, 2.35vw, 2.3rem);
 }
 
 .method-list p,
@@ -334,16 +393,39 @@
   line-height: 1.6;
 }
 
+/* One phrase per step, underlined in a deeper shade of the service colour. */
+.method-list mark {
+  padding: 0 0.08em;
+  color: inherit;
+  background: linear-gradient(transparent 50%, var(--service-mark) 50%, var(--service-mark) 88%, transparent 88%) no-repeat;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 @keyframes method-step-in {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(18px);
   }
 }
 
-@keyframes method-link-draw {
+@keyframes method-number-in {
+  from {
+    opacity: 0;
+    scale: 0.55;
+  }
+}
+
+@keyframes method-draw {
   from {
     stroke-dashoffset: 1;
+  }
+}
+
+@keyframes method-mark-in {
+  from {
+    background-size: 0% 100%;
   }
 }
 
@@ -357,18 +439,54 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html.motion-ready .method-approach.is-visible .method-list > li {
-    animation: method-step-in 650ms var(--ease-out) both;
-    animation-delay: calc(var(--step-index, 0) * 170ms + 120ms);
+    animation: method-step-in 700ms var(--ease-out) both;
+    animation-delay: calc(var(--step-index, 0) * 280ms + 80ms);
+  }
+
+  html.motion-ready .method-approach.is-visible .method-list > li::before,
+  html.motion-ready .method-approach.is-visible .method-list--pair > li + li::after {
+    animation: method-number-in 600ms var(--ease-out) both;
+    animation-delay: calc(var(--step-index, 0) * 280ms + 240ms);
+  }
+
+  html.motion-ready .method-approach.is-visible .method-step__icon path {
+    stroke-dasharray: 1;
+    animation: method-draw 1000ms var(--ease-out) both;
+    animation-delay: calc(var(--step-index, 0) * 280ms + 340ms);
+  }
+
+  html.motion-ready .method-approach.is-visible .method-list mark {
+    animation: method-mark-in 750ms var(--ease-out) both;
+    animation-delay: calc(var(--step-index, 0) * 280ms + 640ms);
   }
 
   html.motion-ready .method-approach.is-visible .method-step__link path {
     stroke-dasharray: 1;
-    animation: method-link-draw 650ms var(--ease-out) both;
-    animation-delay: calc(var(--step-index, 0) * 170ms + 520ms);
+    animation: method-draw 650ms var(--ease-out) both;
+    animation-delay: calc(var(--step-index, 0) * 280ms + 40ms);
   }
 
   html.motion-ready .method-approach.is-visible .method-step__link path + path {
-    animation-delay: calc(var(--step-index, 0) * 170ms + 1000ms);
+    animation-delay: calc(var(--step-index, 0) * 280ms + 520ms);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .method-list > li:hover {
+    translate: 0 -6px;
+    box-shadow:
+      0 1px 0 rgba(14, 47, 36, 0.06),
+      0 26px 44px -24px rgba(14, 47, 36, 0.55);
+  }
+
+  .method-list > li:hover::before {
+    background: var(--burgundy);
+    color: var(--white);
+  }
+
+  .method-list > li:hover .method-step__icon {
+    stroke: var(--burgundy);
+    transform: rotate(-6deg) scale(1.08);
   }
 }
 
@@ -540,34 +658,35 @@
     height: 14px;
   }
 
-  /* Steps stack; a drawn line joins each number to the next. */
+  /* Steps stack; a line joins each card's number to the next. */
   .method-list,
   .method-list--pair {
-    --step-size: 58px;
+    --step-size: 50px;
+    --step-gap: 1.6rem;
+    --step-pad: 1.05rem;
     grid-template-columns: 1fr;
-    gap: 1.6rem;
   }
 
   .method-list > li {
-    padding-left: calc(var(--step-size) + 1rem);
-    min-height: var(--step-size);
+    padding-left: calc(var(--step-pad) * 2 + var(--step-size));
+    min-height: calc(var(--step-size) + var(--step-pad) * 2);
   }
 
   .method-list > li::before {
     position: absolute;
-    top: 0;
-    left: 0;
+    top: var(--step-pad);
+    left: var(--step-pad);
     margin: 0;
   }
 
   .method-list > li h3 {
-    padding-top: 0.75rem;
+    padding-top: 0.6rem;
+    padding-right: 2.6rem;
   }
 
-  .method-list--pair > li + li,
-  .method-list--pair > li:first-child {
-    padding: 0 0 0 calc(var(--step-size) + 1rem);
-    border-left: 0;
+  .method-step__icon {
+    width: 32px;
+    height: 32px;
   }
 
   .method-step__link {
@@ -576,13 +695,22 @@
 
   .method-list > li:not(:last-child)::after {
     position: absolute;
-    top: calc(var(--step-size) + 6px);
-    bottom: calc(-1.6rem + 6px);
-    left: calc(var(--step-size) / 2);
+    top: 100%;
+    left: calc(var(--step-pad) + var(--step-size) / 2 - 0.75px);
     width: 1.5px;
+    height: var(--step-gap);
     content: "";
     background: var(--burgundy);
     opacity: 0.55;
+  }
+
+  .method-list--pair > li + li::after {
+    top: calc(var(--step-gap) / -2 - 15px);
+    right: auto;
+    left: calc(var(--step-pad) + var(--step-size) / 2 - 15px);
+    width: 30px;
+    height: 30px;
+    font-size: 1.1rem;
   }
 
   .creator-network {

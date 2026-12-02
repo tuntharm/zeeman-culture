@@ -24,3 +24,11 @@ Tharm confirmed that the supplied black-and-cream “Azuki” badge is The Azuki
 Tharm placed cha yan in the UK & local brands row on 2 December 2026. It has no case page, so its logo is not linked.
 
 Local review derivatives and the laptop and phone treatment boards are under `output/zeeman-release/logo-review/`. The boards show the six assets originally selected in Phase 2 on the page background and on an outlined white tile. The website uses the unboxed treatment. The comparison shows badges at 72 CSS pixels on laptop and 64 on phone, with Sen Sen and Flying Fat Sheep at 80 and 70 pixels for their finer illustration detail.
+
+## Case pages — 2 December 2026
+
+Each published case page shows the client's mark beside its title, and each card on `/work/` carries the same mark. The paths and pixel sizes live in `lib/cases.mjs`. Round marks are shown as supplied. Wordmarks sit on a cream tile. DRAM5 and Lotus Realm were drawn for dark backgrounds, so they sit on a forest tile.
+
+`khao-soi-wordmark.webp` is a lossless crop of `khao-soi.webp`. Its crop bounds are 40, 113, 1420, 209 (left, top, width, height), which removes the empty margin above and below the lettering so it stays legible at tile size. The homepage strip still uses the original file.
+
+Zoey Filigree and Fluid Civilization have not supplied a logo. Their pages show the title alone until artwork arrives.

@@ -588,3 +588,94 @@
   .case-pagination a[rel="prev"]:hover span { transform: translateX(-4px); }
   .case-pagination a[rel="next"]:hover span { transform: translateX(4px); }
 }
+
+/* Client logos (Dec 2026). The mark sits beside the case title like a profile
+   picture: round marks as supplied, wordmarks on a cream tile, and marks drawn
+   for dark backgrounds on a forest tile. On the index each card carries the
+   same mark where its picture meets its text. */
+.case-title {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 1.3vw, 1.25rem);
+  margin: 0 0 0.65rem;
+}
+.case-intro .case-title h1 {
+  min-width: 0;
+  margin: 0;
+}
+.case-logo,
+.case-card__logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: clamp(58px, 5vw, 74px);
+}
+.case-logo img,
+.case-card__logo img {
+  display: block;
+}
+.case-logo--avatar,
+.case-card__logo--avatar {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #fffdf8;
+  box-shadow:
+    0 0 0 3px #fffdf8,
+    0 12px 24px -12px rgba(14, 47, 36, 0.5);
+}
+.case-logo--avatar img,
+.case-card__logo--avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.case-logo--wordmark,
+.case-card__logo--wordmark {
+  padding-inline: clamp(0.85rem, 1.2vw, 1.15rem);
+  background: #fffdf8;
+  box-shadow:
+    0 0 0 1px rgba(14, 47, 36, 0.1),
+    0 12px 24px -14px rgba(14, 47, 36, 0.45);
+}
+.case-logo--wordmark img {
+  width: auto;
+  height: auto;
+  max-width: clamp(104px, 9.4vw, 136px);
+  max-height: 44%;
+}
+.case-logo--light,
+.case-card__logo--light {
+  background: var(--forest);
+}
+.case-card__logo {
+  position: relative;
+  z-index: 1;
+  height: 52px;
+  margin: -48px 0 14px 16px;
+}
+.case-card__logo--wordmark {
+  padding-inline: 0.8rem;
+}
+.case-card__logo--wordmark img {
+  width: auto;
+  height: auto;
+  max-width: 96px;
+  max-height: 40%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js body:not(.data-saver) .case-logo {
+    animation: case-logo-in 700ms var(--ease-out) 260ms both;
+  }
+}
+@keyframes case-logo-in {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+@media (max-width: 800px) {
+  .case-logo {
+    height: 52px;
+  }
+}
