@@ -1,5 +1,29 @@
+/* Services (Dec 2026), after the client's reference mock-ups: colour-coded
+   service tabs with icons, an approach card per service with circled step
+   numbers joined by drawn arrows, the creator network and a contact band.
+   Mint, butter and rose match the homepage service cards. */
+.page--services,
+[data-service-tab="influencer-marketing"],
+[data-service-panel="influencer-marketing"] {
+  --service-tint: var(--tint-mint);
+}
+
+[data-service-tab="social-media-management"],
+[data-service-panel="social-media-management"] {
+  --service-tint: var(--tint-butter);
+}
+
+[data-service-tab="offline-activations"],
+[data-service-panel="offline-activations"] {
+  --service-tint: var(--tint-rose);
+}
+
 .services-intro {
-  padding-block: clamp(1.6rem, 3vw, 2.7rem) clamp(1.25rem, 2vw, 2rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: clamp(2rem, 4vw, 3.6rem) clamp(1.6rem, 2.6vw, 2.4rem);
 }
 
 .service-label {
@@ -21,21 +45,61 @@
 }
 
 .services-intro h1 {
-  margin: 0 0 0.4rem;
-  font-size: clamp(3.6rem, 6.8vw, 6rem);
-  line-height: 1;
-  letter-spacing: -0.045em;
+  margin: 0 0 0.5rem;
+  font-size: clamp(3.8rem, 7.4vw, 6.6rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 
-.services-intro > p:last-child {
+.services-intro__copy > p:last-child {
   margin: 0;
   font-size: clamp(1rem, 1.45vw, 1.2rem);
 }
 
+/* The Zeeman seal with a slowly turning ring, as on the homepage. */
+.services-seal {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(104px, 10vw, 140px);
+  aspect-ratio: 1;
+  margin: 0 0.5rem 0.4rem 0;
+}
+
+.services-seal__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--burgundy);
+  font: 600 8.6px/1 var(--font-body);
+  letter-spacing: 0.14em;
+}
+
+.services-seal__mark {
+  width: 46%;
+  height: auto;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready .services-seal__ring {
+    animation: seal-turn 30s linear infinite;
+  }
+
+  .data-saver .services-seal__ring {
+    animation: none;
+  }
+}
+
+/* Tabs: icon, name and a circled arrow that turns down for the open service. */
 .service-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.55rem;
+  gap: 0.75rem;
 }
 
 .service-tabs,
@@ -45,51 +109,102 @@
 }
 
 .service-tabs a {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
-  min-height: clamp(4.1rem, 5.5vw, 4.75rem);
-  padding: 0.95rem clamp(0.85rem, 2vw, 1.6rem);
-  border: 1px solid var(--line);
-  background: var(--green-soft);
+  min-height: clamp(5.4rem, 7vw, 6.6rem);
+  padding: 1rem clamp(1rem, 1.8vw, 1.6rem);
+  background: var(--service-tint);
   color: var(--ink-deep);
-  font: 500 clamp(1rem, 1.55vw, 1.4rem)/1.18 var(--font-body);
-}
-
-.service-tabs a:last-child {
-  background: var(--paper-deep);
-}
-
-.service-tabs a:hover {
-  border-color: var(--green);
+  font: 500 clamp(1.3rem, 1.9vw, 1.75rem)/1.1 var(--font-display);
+  text-decoration: none;
+  transition:
+    translate 400ms var(--ease-out),
+    box-shadow 400ms var(--ease-out),
+    background-color 300ms ease,
+    color 300ms ease;
 }
 
 .service-tabs a[aria-selected="true"] {
-  border-color: var(--green);
-  background: var(--green);
+  background: var(--forest);
   color: var(--white);
 }
 
 .service-tabs a:focus-visible {
   position: relative;
   z-index: 1;
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
 }
 
-.service-tabs a span,
-.service-contact .button span {
+.service-icon {
   flex: none;
-  font-family: system-ui, sans-serif;
-  font-size: 1.1em;
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
+.service-tab__arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.service-tab__arrow svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 400ms var(--ease-out);
+}
+
+.service-tabs a[aria-selected="true"] .service-tab__arrow svg {
+  transform: rotate(90deg);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .service-tabs a:hover {
+    translate: 0 -4px;
+    box-shadow: 0 16px 32px rgba(15, 74, 54, 0.16);
+  }
+
+  .service-tabs a:not([aria-selected="true"]):hover .service-tab__arrow svg {
+    transform: translateX(3px);
+  }
+}
+
+/* Panels appear with a short rise each time their tab opens them. */
 .method-panel {
-  margin-top: clamp(1.3rem, 2vw, 2rem);
-  border-block-start: 1px solid var(--line);
+  margin-top: clamp(1.6rem, 3vw, 2.6rem);
 }
 
 .method-panel[hidden] {
   display: none;
+}
+
+@keyframes service-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready .method-panel {
+    animation: service-panel-in 600ms var(--ease-out) both;
+  }
 }
 
 .method-intro {
@@ -97,14 +212,15 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
   gap: clamp(2.5rem, 6vw, 6rem);
   align-items: end;
-  padding-block: clamp(1.65rem, 3vw, 2.8rem);
+  padding-block: clamp(0.6rem, 1.6vw, 1.4rem) clamp(1.65rem, 3vw, 2.6rem);
 }
 
 .method-intro h2 {
   max-width: 18ch;
   margin: 0;
-  font-size: clamp(2.6rem, 4.25vw, 4.2rem);
-  letter-spacing: -0.035em;
+  font-size: clamp(2.7rem, 4.5vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
   line-height: 1.02;
   text-wrap: balance;
 }
@@ -125,48 +241,89 @@
   font-size: 0.92em;
 }
 
+/* The approach card carries the service colour. */
+.method-approach {
+  padding: clamp(1.6rem, 3.4vw, 3rem) clamp(1.4rem, 3.4vw, 3rem) clamp(1.8rem, 3.6vw, 3.2rem);
+  background: var(--service-tint);
+}
+
+.method-approach > .service-label {
+  margin-bottom: clamp(1.4rem, 2.6vw, 2.2rem);
+}
+
 .method-list {
+  --step-size: clamp(64px, 6vw, 84px);
+  --step-gap: clamp(1.5rem, 3.4vw, 3.4rem);
+  counter-reset: method-step;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--step-gap);
   margin: 0;
-  padding: clamp(1.3rem, 2.4vw, 2.2rem) 0;
-  border-block: 1px solid var(--line);
-  list-style: decimal-leading-zero inside;
+  padding: 0;
+  list-style: none;
 }
 
 .method-list--pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.method-list li {
-  padding-inline: clamp(1.25rem, 2.5vw, 2.75rem);
+.method-list > li {
+  position: relative;
+  min-width: 0;
 }
 
-.method-list li:first-child {
-  padding-left: 0;
-}
-
-.method-list li:last-child {
-  padding-right: 0;
-}
-
-.method-list li + li {
-  border-inline-start: 1px solid var(--line);
-}
-
-.method-list li::marker {
+.method-list > li::before {
+  counter-increment: method-step;
+  content: counter(method-step, decimal-leading-zero);
+  display: grid;
+  place-items: center;
+  width: var(--step-size);
+  height: var(--step-size);
+  margin-bottom: 1.15rem;
+  border: 1.5px solid var(--burgundy);
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.6);
   color: var(--burgundy);
-  font: 500 clamp(1.6rem, 2vw, 2.2rem)/1 var(--font-display);
+  font: 500 calc(var(--step-size) * 0.42)/1 var(--font-display);
   font-variant-numeric: lining-nums;
-  content: counter(list-item, decimal-leading-zero) " ";
+}
+
+.method-list--pair > li + li {
+  padding-left: var(--step-gap);
+  border-left: 1px solid rgba(24, 55, 46, 0.2);
+}
+
+.method-list--pair {
+  gap: 0;
+}
+
+.method-list--pair > li:first-child {
+  padding-right: var(--step-gap);
+}
+
+/* A short drawn arrow between each circled number and the next. */
+.method-step__link {
+  position: absolute;
+  top: calc(var(--step-size) / 2 - 24px);
+  left: calc((var(--step-size) + 100% + var(--step-gap)) / 2 - 60px);
+  width: 120px;
+  height: 34px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--burgundy);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
 }
 
 .method-list h3,
 .creator-network h3 {
-  margin: 0.65rem 0 0.6rem;
+  margin: 0 0 0.6rem;
   font-size: clamp(1.65rem, 2.35vw, 2.3rem);
+  font-weight: 500;
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -177,84 +334,268 @@
   line-height: 1.6;
 }
 
+@keyframes method-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes method-link-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.method-list > li:nth-child(2) {
+  --step-index: 1;
+}
+
+.method-list > li:nth-child(3) {
+  --step-index: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready .method-approach.is-visible .method-list > li {
+    animation: method-step-in 650ms var(--ease-out) both;
+    animation-delay: calc(var(--step-index, 0) * 170ms + 120ms);
+  }
+
+  html.motion-ready .method-approach.is-visible .method-step__link path {
+    stroke-dasharray: 1;
+    animation: method-link-draw 650ms var(--ease-out) both;
+    animation-delay: calc(var(--step-index, 0) * 170ms + 520ms);
+  }
+
+  html.motion-ready .method-approach.is-visible .method-step__link path + path {
+    animation-delay: calc(var(--step-index, 0) * 170ms + 1000ms);
+  }
+}
+
+/* Creator network: a forest card with the gathering photo and its figure. */
 .creator-network {
   display: grid;
-  grid-template-columns: minmax(11rem, 0.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) auto;
   gap: clamp(1.3rem, 3vw, 3rem);
   align-items: center;
-  margin-top: clamp(1.5rem, 3vw, 2.7rem);
-  padding: clamp(1rem, 2vw, 1.75rem);
-  color: var(--ink-deep);
-  background: var(--green-soft);
+  margin-top: clamp(0.75rem, 1.6vw, 1.2rem);
+  padding: clamp(1rem, 2vw, 1.6rem);
+  overflow: hidden;
+  color: var(--white);
+  background: var(--forest);
 }
 
 .creator-network img {
+  display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 900ms var(--ease-out);
+}
+
+.creator-network .service-label {
+  color: var(--gold-light);
+}
+
+.creator-network h3 {
+  color: var(--white);
 }
 
 .creator-network div > p:last-child {
-  max-width: 62ch;
+  max-width: 46ch;
+  color: rgba(255, 253, 248, 0.86);
 }
 
+.creator-network__stat {
+  margin: 0;
+  padding-right: clamp(0.4rem, 2vw, 1.6rem);
+}
+
+.creator-network__stat strong {
+  display: block;
+  color: var(--tint-mint);
+  font: 500 clamp(3.6rem, 6vw, 5.8rem)/1 var(--font-display);
+  font-variant-numeric: lining-nums;
+}
+
+.creator-network__stat > span {
+  display: block;
+  max-width: 15ch;
+  margin-top: 0.6rem;
+  color: rgba(255, 253, 248, 0.86);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .creator-network:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* Closing contact band. */
 .service-contact {
+  padding-block: clamp(2rem, 4vw, 3.6rem) clamp(2.4rem, 5vw, 4.4rem);
+}
+
+.service-contact__band {
   display: flex;
-  justify-content: flex-end;
-  padding-block: clamp(1.5rem, 3vw, 3rem);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem 2rem;
+  padding: clamp(1.8rem, 4vw, 3.2rem) clamp(1.4rem, 4vw, 3.4rem);
+  color: var(--white);
+  background: var(--burgundy);
+}
+
+.service-contact__title {
+  margin: 0;
+  font: 500 clamp(2rem, 3.6vw, 3.2rem)/1.05 var(--font-display);
+  letter-spacing: -0.015em;
 }
 
 .service-contact .button {
   gap: 1.6rem;
 }
 
+.service-contact .button span {
+  flex: none;
+  font-family: system-ui, sans-serif;
+  font-size: 1.1em;
+}
+
+@media (max-width: 1000px) {
+  .creator-network {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .creator-network__stat {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .creator-network__stat > span {
+    max-width: none;
+  }
+}
+
 @media (max-width: 760px) {
+  .services-intro {
+    align-items: flex-start;
+  }
+
+  .services-seal {
+    width: 84px;
+    margin: 0.4rem 0 0;
+  }
+
+  .services-seal__ring {
+    font-size: 9.4px;
+  }
+
   .method-intro {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 
   .service-tabs {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.8rem), 1fr));
-    gap: 0.25rem;
+    gap: 0.4rem;
   }
 
   .service-tabs a {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-    padding-inline: 0.55rem;
-    font-size: 0.9rem;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 0.7rem 0.4rem;
+    min-height: 7.4rem;
+    padding: 0.8rem 0.65rem 0.75rem;
+    font: 600 0.88rem/1.2 var(--font-body);
     overflow-wrap: anywhere;
   }
 
-  .service-tabs a span {
-    align-self: flex-end;
+  .service-tabs .service-icon {
+    width: 26px;
+    height: 26px;
   }
 
+  .service-tab__name {
+    grid-column: 1 / -1;
+    align-self: end;
+  }
+
+  .service-tab__arrow {
+    grid-row: 1;
+    grid-column: 2;
+    width: 28px;
+    height: 28px;
+  }
+
+  .service-tab__arrow svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Steps stack; a drawn line joins each number to the next. */
   .method-list,
   .method-list--pair {
+    --step-size: 58px;
     grid-template-columns: 1fr;
-    padding-block: 0;
+    gap: 1.6rem;
   }
 
-  .method-list li {
-    padding: 1.25rem 0;
+  .method-list > li {
+    padding-left: calc(var(--step-size) + 1rem);
+    min-height: var(--step-size);
   }
 
-  .method-list li + li {
-    border-inline-start: 0;
-    border-block-start: 1px solid var(--line);
+  .method-list > li::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+  }
+
+  .method-list > li h3 {
+    padding-top: 0.75rem;
+  }
+
+  .method-list--pair > li + li,
+  .method-list--pair > li:first-child {
+    padding: 0 0 0 calc(var(--step-size) + 1rem);
+    border-left: 0;
+  }
+
+  .method-step__link {
+    display: none;
+  }
+
+  .method-list > li:not(:last-child)::after {
+    position: absolute;
+    top: calc(var(--step-size) + 6px);
+    bottom: calc(-1.6rem + 6px);
+    left: calc(var(--step-size) / 2);
+    width: 1.5px;
+    content: "";
+    background: var(--burgundy);
+    opacity: 0.55;
   }
 
   .creator-network {
     grid-template-columns: 1fr;
   }
 
-  .creator-network img {
-    max-width: 25rem;
+  .creator-network__stat {
+    flex-direction: column;
+    gap: 0;
   }
 
-  .service-contact {
-    justify-content: flex-start;
+  .service-contact__band {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

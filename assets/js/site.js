@@ -128,7 +128,8 @@
     if (window.innerWidth > 820) closeNav();
   });
 
-  const revealItems = [...document.querySelectorAll(".reveal")];
+  // [data-reveal] marks items whose class list is fixed by a test or template.
+  const revealItems = [...document.querySelectorAll(".reveal, [data-reveal]")];
   let revealObserver = null;
   let revealScrollFrame = null;
 
@@ -153,11 +154,11 @@
   const staggerRevealItems = () => {
     document
       .querySelectorAll(
-        ".case-grid, .founder-grid, .process-grid, .related-services, .advantage-editorial, .proof-grid, .home-service-list, .selected-case-grid",
+        ".case-grid, .founder-grid, .process-grid, .related-services, .advantage-editorial, .proof-grid, .home-service-list, .selected-case-grid, .service-cards, .method-list",
       )
       .forEach((group) => {
         [...group.children]
-          .filter((item) => item.classList.contains("reveal"))
+          .filter((item) => item.matches(".reveal, [data-reveal]"))
           .forEach((item, index) => {
             item.style.setProperty(
               "--reveal-delay",
@@ -484,4 +485,87 @@
   document.querySelectorAll("[data-year]").forEach((item) => {
     item.textContent = new Date().getFullYear();
   });
+
+  // Figures marked [data-count-up] spin through their digits when they come
+  // into view. Each digit strip holds two 0-9 runs and rests on the real digit
+  // in the first run, then rolls to the same digit in the second, so a wrong
+  // figure is never shown at rest. Proof cards spin again on hover. Without
+  // motion the figure stays as written.
+  const counters = [...document.querySelectorAll("[data-count-up]")];
+  const canCount =
+    counters.length > 0 &&
+    !reducedMotion.matches &&
+    !connection?.saveData &&
+    "IntersectionObserver" in window;
+  if (canCount) {
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const rest = (strip, digit) => {
+      strip.style.transition = "none";
+      strip.style.transform = `translate(-50%, ${-digit}em)`;
+    };
+    const build = (node) => {
+      const value = node.textContent.trim();
+      node.textContent = "";
+      const label = document.createElement("span");
+      label.className = "sr-only";
+      label.textContent = value;
+      node.append(label);
+      [...value].forEach((character) => {
+        if (!/\d/.test(character)) {
+          const glyph = document.createElement("span");
+          glyph.className = "odometer__char";
+          glyph.setAttribute("aria-hidden", "true");
+          glyph.textContent = character;
+          node.append(glyph);
+          return;
+        }
+        const digit = document.createElement("span");
+        digit.className = "odometer__digit";
+        digit.setAttribute("aria-hidden", "true");
+        digit.dataset.value = character;
+        // The hidden digit gives the column its natural width.
+        const ghost = document.createElement("span");
+        ghost.className = "odometer__ghost";
+        ghost.textContent = character;
+        const strip = document.createElement("span");
+        strip.className = "odometer__strip";
+        for (let index = 0; index < 20; index += 1) {
+          const cell = document.createElement("span");
+          cell.textContent = String(index % 10);
+          strip.append(cell);
+        }
+        rest(strip, Number(character));
+        digit.append(ghost, strip);
+        node.append(digit);
+      });
+    };
+    const spin = (node) => {
+      const digits = [...node.querySelectorAll(".odometer__digit")];
+      digits.forEach((digit) => rest(digit.lastChild, Number(digit.dataset.value)));
+      void node.offsetWidth;
+      digits.forEach((digit, index) => {
+        const strip = digit.lastChild;
+        strip.style.transition = "";
+        strip.style.transitionDelay = `${index * 90}ms`;
+        strip.style.transform = `translate(-50%, ${-(10 + Number(digit.dataset.value))}em)`;
+      });
+    };
+    counters.forEach(build);
+    const counterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          spin(entry.target);
+          counterObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.6 },
+    );
+    counters.forEach((node) => {
+      counterObserver.observe(node);
+      node.closest(".proof-card")?.addEventListener("pointerenter", () => {
+        if (finePointer.matches && !reducedMotion.matches) spin(node);
+      });
+    });
+  }
 })();

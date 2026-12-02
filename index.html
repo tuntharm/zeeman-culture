@@ -19,13 +19,12 @@
     <link rel="icon" href="/assets/brand/favicon-2026.png" type="image/png">
     <link rel="preload" href="/assets/fonts/dm-sans-latin-v1.woff2" as="font" type="font/woff2" crossorigin="">
     <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-v1.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="stylesheet" href="/assets/css/site.css?v=botanical-journal-v1">
-    <script src="/assets/js/site.js?v=overview-1" defer=""></script>
-    <link rel="stylesheet" href="/assets/css/home-overview.css?v=9"><script src="/assets/js/home-cases.js?v=1" defer=""></script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=colour-2">
+    <script src="/assets/js/site.js?v=colour-1" defer=""></script>
+    <link rel="stylesheet" href="/assets/css/home-overview.css?v=11"><script src="/assets/js/home-cases.js?v=1" defer=""></script>
     <link rel="stylesheet" href="/assets/css/home-journal.css?v=1">
     <script src="/assets/js/home-journal.js?v=1" defer=""></script>
     <script src="/assets/js/home-vine.js?v=tube-v8" defer=""></script>
-    <script src="/assets/js/home-overview.js?v=1" defer=""></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -198,55 +197,43 @@
         </div>
       </section>
 
-      <section class="section home-services home-services--overview reveal vine-static-section" id="services" aria-labelledby="services-title">
+      <section class="section home-services home-services--overview vine-static-section" id="services" aria-labelledby="services-title">
         <div class="section-shell services-panel">
-          <div class="services-panel__header">
+          <div class="services-panel__header reveal">
+            <p class="services-panel__eyebrow">What we do</p>
             <h2 class="section-heading" id="services-title">Our services.</h2>
             <p>Local insight. Both directions.</p>
           </div>
-          <div class="market-directions" aria-label="Markets we connect">
+          <div class="market-directions reveal" aria-label="Markets we connect">
             <a class="market-direction market-direction--china" href="/services/?service=influencer-marketing" data-vine-avoid="">
               <h3><span class="market-direction__origin">UK brands reaching</span> <strong class="market-direction__destination">Chinese audiences</strong></h3>
+              <span class="market-direction__via"><span lang="zh-Hans">小红书</span> Rednote</span>
             </a>
+            <span class="direction-seal" aria-hidden="true" data-vine-avoid="">
+              <svg class="direction-seal__ring" viewBox="0 0 120 120" focusable="false"><defs><path id="direction-seal-path" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0"></path></defs><text><textPath href="#direction-seal-path" textLength="290" lengthAdjust="spacing">LOCAL INSIGHT · BOTH DIRECTIONS · </textPath></text></svg>
+              <img class="direction-seal__mark" src="/assets/brand/zeeman-seal-2026.webp" width="900" height="900" loading="lazy" alt="">
+            </span>
             <a class="market-direction market-direction--europe" href="/services/?service=influencer-marketing" data-vine-avoid="">
               <h3><span class="market-direction__origin">Chinese brands reaching</span> <strong class="market-direction__destination">Europe</strong></h3>
+              <span class="market-direction__via">Instagram · Pop-ups</span>
             </a>
           </div>
-          <div class="services-visual" aria-hidden="true" data-vine-avoid="">
-            <div class="services-visual__item services-visual__item--phones is-active" data-service-visual="influencer-marketing">
-              <img src="/assets/images/influencer/khao-soi-creator.webp" width="354" height="767" loading="lazy" alt="">
-              <img src="/assets/images/influencer/azuki-room-post.webp" width="362" height="787" loading="lazy" alt="">
-            </div>
-            <div class="services-visual__item services-visual__item--phones services-visual__item--ivory" data-service-visual="social-media-management">
-              <img src="/assets/images/social/dram5-founder-post.webp" width="289" height="498" loading="lazy" alt="">
-              <img src="/assets/images/social/lotus-room-tour.webp" width="362" height="680" loading="lazy" alt="">
-            </div>
-            <div class="services-visual__item services-visual__item--photo" data-service-visual="offline-activations">
-              <img src="/assets/images/offline/joybuy-popup.webp" width="1401" height="653" loading="lazy" alt="">
-            </div>
-          </div>
-          <div class="services-list" data-services-list="">
-            <details class="service-item" name="home-services" data-service="influencer-marketing">
-              <summary><span class="service-item__number" aria-hidden="true">01</span><h3>Influencer Marketing</h3><span class="service-item__toggle" aria-hidden="true" data-vine-avoid=""></span></summary>
-              <div class="service-item__panel">
-                <p class="service-item__lead">Creators. Communities. Connection.</p>
-                <a class="home-service-card" href="/services/?service=influencer-marketing">Explore influencer marketing <span aria-hidden="true">→</span></a>
-              </div>
-            </details>
-            <details class="service-item" name="home-services" data-service="social-media-management">
-              <summary><span class="service-item__number" aria-hidden="true">02</span><h3>Social Media Management</h3><span class="service-item__toggle" aria-hidden="true" data-vine-avoid=""></span></summary>
-              <div class="service-item__panel">
-                <p class="service-item__lead">Local content. A consistent voice.</p>
-                <a class="home-service-card" href="/services/?service=social-media-management">Explore social media <span aria-hidden="true">→</span></a>
-              </div>
-            </details>
-            <details class="service-item" name="home-services" data-service="offline-activations">
-              <summary><span class="service-item__number" aria-hidden="true">03</span><h3>Offline Activations</h3><span class="service-item__toggle" aria-hidden="true" data-vine-avoid=""></span></summary>
-              <div class="service-item__panel">
-                <p class="service-item__lead">Pop-ups. Events. Shared experiences.</p>
-                <a class="home-service-card" href="/services/?service=offline-activations">Explore offline activations <span aria-hidden="true">→</span></a>
-              </div>
-            </details>
+          <div class="service-cards" aria-label="Our three services">
+            <a class="home-service-card" href="/services/?service=influencer-marketing" data-service="influencer-marketing" data-vine-avoid="" data-reveal="">
+              <span class="home-service-card__top"><span class="home-service-card__number">01</span><svg class="service-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="11" r="4.2"></circle><path d="M8.5 25.5c.9-4.2 3.8-6.7 7.5-6.7s6.6 2.5 7.5 6.7"></path><circle cx="7.4" cy="13.8" r="2.9"></circle><path d="M2.8 23.6c.6-2.9 2.4-4.6 4.8-4.6 1 0 1.9.3 2.7.8"></path><circle cx="24.6" cy="13.8" r="2.9"></circle><path d="M29.2 23.6c-.6-2.9-2.4-4.6-4.8-4.6-1 0-1.9.3-2.7.8"></path></svg></span>
+              <span class="home-service-card__visual home-service-card__visual--phones" aria-hidden="true"><img src="/assets/images/influencer/khao-soi-creator.webp" width="354" height="767" loading="lazy" alt=""><img src="/assets/images/influencer/azuki-room-post.webp" width="362" height="787" loading="lazy" alt=""></span>
+              <div class="home-service-card__body"><h3 class="home-service-card__title">Influencer Marketing</h3><span class="home-service-card__lead">Creators. Communities. Connection.</span><span class="home-service-card__cta">Explore the method <span aria-hidden="true">→</span></span></div>
+            </a>
+            <a class="home-service-card" href="/services/?service=social-media-management" data-service="social-media-management" data-vine-avoid="" data-reveal="">
+              <span class="home-service-card__top"><span class="home-service-card__number">02</span><svg class="service-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4.5 28 11l-12 6.5L4 11z"></path><path d="m4 16.2 12 6.5 12-6.5"></path><path d="m4 21.4 12 6.5 12-6.5"></path></svg></span>
+              <span class="home-service-card__visual home-service-card__visual--phones" aria-hidden="true"><img src="/assets/images/social/dram5-founder-post.webp" width="289" height="498" loading="lazy" alt=""><img src="/assets/images/social/lotus-room-tour.webp" width="362" height="680" loading="lazy" alt=""></span>
+              <div class="home-service-card__body"><h3 class="home-service-card__title">Social Media Management</h3><span class="home-service-card__lead">Local content. A consistent voice.</span><span class="home-service-card__cta">Explore the method <span aria-hidden="true">→</span></span></div>
+            </a>
+            <a class="home-service-card" href="/services/?service=offline-activations" data-service="offline-activations" data-vine-avoid="" data-reveal="">
+              <span class="home-service-card__top"><span class="home-service-card__number">03</span><svg class="service-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5.5 8h21v19h-21z"></path><path d="M5.5 13.5h21M11 4.5v6M21 4.5v6"></path><path d="m11.8 20.4 2.9 2.9 5.6-5.8"></path></svg></span>
+              <span class="home-service-card__visual home-service-card__visual--photos" aria-hidden="true"><img src="/assets/images/offline/hazzys-activation.webp" width="1683" height="1148" loading="lazy" alt=""><img src="/assets/images/offline/joybuy-guests.webp" width="468" height="698" loading="lazy" alt=""></span>
+              <div class="home-service-card__body"><h3 class="home-service-card__title">Offline Activations</h3><span class="home-service-card__lead">Pop-ups. Events. Shared experiences.</span><span class="home-service-card__cta">Explore the method <span aria-hidden="true">→</span></span></div>
+            </a>
           </div>
         </div>
       </section>

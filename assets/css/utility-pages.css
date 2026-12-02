@@ -15,8 +15,7 @@
 }
 
 .page--contact h1,
-.page--contact h2,
-.page--contact .brand {
+.page--contact h2 {
   font-family: var(--font-display);
 }
 
