@@ -1,129 +1,40 @@
-# Zeeman Culture Website
+# Zeeman Culture website
 
-## Purpose
+## Purpose and audience
 
-Zeeman Culture is an English-first showcase website for brands seeking creator-led,
-cross-cultural marketing between China and Europe. The homepage leads with
-services and selected work; the primary conversion remains a project enquiry
-on Contact.
+Zeeman introduces brands and collaborators to the agency’s creator-led marketing work between London and Shanghai. A UK brand reaching Chinese-speaking audiences and a Chinese brand entering Europe can each follow a service to understand how Zeeman works, browse results in their industry and contact the team.
 
-## Audience
+## Visitor journeys
 
-- UK and European brands reaching Chinese-speaking audiences.
-- Chinese brands entering the UK and European markets.
-- Prospective collaborators who need to understand Zeeman's positioning and proof.
+| Page | What the visitor can do |
+| --- | --- |
+| Home · `/` | Watch the London–Shanghai hero, read the Culture / Connection introduction, see three advantages and the two partner rows, choose a service, browse four featured cases, meet Betty and Yang, and start a project. “Our Services” opens the service guide. “View selected work” jumps to the homepage case carousel. |
+| Services · `/services/` | Explore Influencer Marketing, Social Media Management and Offline Activations. The three methods cover creator selection and co-creation, founder-led storytelling and brand identity, and the event experience before and after launch. The V Club gathering illustrates how Zeeman develops its own creator network. Contact closes the page. |
+| Cases · `/work/` | Browse Hospitality (4), Retail (2), Fashion (1) and Cultural Projects (2). Each published case has its own `/work/<slug>/` address. HAZZYS and Joybuy have separate Instagram and offline activities within their respective pages. |
+| About Us · `/about/` | Read the agency’s approach and meet founder Betty / Mengzhu Cao and co-founder Yang / Jinghang Yang. Both homepage profiles link to the corresponding biography. |
+| Contact · `/contact/` | Start an enquiry by email or phone. While Formspree is unconfigured, the rendered public page offers these direct routes. |
+| Privacy · `/privacy/` | Read the draft notice, marked for company review and excluded from indexing. |
 
-## Approved Positioning
+Journal and Team login are paused together. The public navigation is Home, Services, Cases, About Us and Contact. The English-first site includes Chinese text where the team has supplied it.
 
-- A cross-cultural creative marketing agency.
-- London and Shanghai perspective.
-- Creator Network, Virality and Authenticity as the three homepage advantages.
-- Influencer Marketing, Social Media Management and Offline Activations as the
-  three service areas.
+## Design and interaction
 
-## Routes
+The homepage’s Two-Way Signal direction connects the two markets through the original film, printed Zeeman seal, botanical vine, founders and creator imagery. Forest green, warm ivory, pale mint, restrained burgundy and muted gold carry through the site. The homepage header changes from transparent over the hero to a compact frosted surface on scroll.
 
-- `/` - positioning, advantages, brand exchange, services, selected cases and contact.
-- `/work/` - filterable case-study overview, reached directly from Cases navigation.
-- `/journal/` - editorial overview with three clearly labelled sample articles.
-- `/journal/translation-beyond-language/`, `/journal/creator-brief-local-voice/`
-  and `/journal/london-pop-up-shared-story/` - static sample articles. All Journal
-  pages remain `noindex,follow` until approved editorial content replaces the demos.
-- `/services/influencer-marketing/` - influencer and creator-network proof.
-- `/services/social-media-management/` - social strategy and account-development proof.
-- `/services/offline-activations/` - event, launch and activation proof.
-- `/about/` - company narrative, London-Shanghai model and founder profiles.
-- `/contact/` - project enquiry in local test mode until Formspree is configured.
-- `/privacy/` - draft privacy structure pending legal approval.
+Cormorant Garamond carries English headings at 400–600, with true 400–500 italics for editorial accents. DM Sans carries English body text, navigation and controls at 400–600. Noto Sans SC carries Chinese text at 400–500. The website self-hosts the fonts. Typography, image frames and navigation accommodate larger text.
 
-## Evidence Rules
+The vine draws with forward scrolling and erases in reverse. Reduced-motion and Data Saver visitors receive static artwork and the hero poster. The client lanes retain the collaboration caption and directional movement. The featured case rail uses manual controls and scrolling.
 
-- Attribute every metric to its named case and retain its source context.
-- Link brand marks to case proof only when that proof exists on the site.
-- Do not infer partnerships from reference mockups or unapproved logo lists.
-- Do not publish testimonials, contact channels or performance claims without client approval.
+Social posts appear in proportionate phone frames with the app interface intact. Photographs and labelled composites use matching frames suited to the original material. The compact laptop case spread shows the story, evidence and case navigation together. Phone readers can swipe through the images and scroll through the details.
 
-## Brand Commitments
+## Evidence rules
 
-- Warm ivory, forest green, restrained burgundy and muted gold.
-- Editorial serif headlines with clear sans-serif supporting copy.
-- Homepage display uses self-hosted Bluu Next Bold for the hero name, Culture
-  and Connection, and chapter display headings. Instrument Serif italic carries
-  the lighter strategy/outcome clause and the three mission words. Manrope
-  400/500/600 remains the homepage body and UI face. Existing subpages retain
-  their established serif-led editorial system.
-- The approved Zeeman seal retains its distressed printed character.
-- Motion supports hierarchy and remains optional under reduced-motion or Data Saver settings.
+- Attribute every metric to its named case and activity. Preserve the supplied period, unit, platform, market and qualifiers. Sen Sen’s cadence is **5 creators per month**. Joybuy’s Instagram composite identifies three cities. Its offline figures belong to the offline activity.
+- The homepage’s 5M+ figure refers to the combined following of creators at the London gathering. The 1,069 shares belong to Lotus Realm’s founder-led content. Khao So-i’s +50 refers to new Chinese customers per week.
+- Label the two rows **Selected agency and creator-network collaborations.** Link a logo only when Zeeman has a published case for it. Record logo identity and source separately from campaign evidence.
+- Use original client material or verified brand artwork. The reference mock-ups inform structure. Their illustrations, portraits and figures are excluded from published assets.
+- New performance claims, testimonials and contact channels require client approval. Keep incomplete cases pending until there is enough evidence for a reader to understand the work.
 
-## Homepage Visual Direction
+## Review and ownership
 
-- The homepage alone uses the `Two-Way Signal` direction: a confident, modern
-  London-Shanghai agency world built around directional movement and proof.
-- Homepage colours are charcoal `#101512`, forest `#0F4A36`, canvas `#F7F8F4`,
-  pale mint `#C7E0D1` and white. Burgundy `#7A3340` is the homepage 10% accent.
-  Gold `#735F24` is reserved for hairlines and marquee hover.
-- The homepage uses a 12/8/4 responsive grid, asymmetric compositions, sharp
-  surfaces and restrained motion. It does not use generic icon tiles,
-  scroll hijacking or third-party animation libraries. The two market
-  directions sit as framed panels on the forest band; service blurbs stay
-  on Work in action.
-- The homepage story is fixed as hero, one advantages-and-brands chapter,
-  market directions, image-led work, Journal articles, then contact. Company narrative
-  and founders remain on About. Service names appear on the Work in action
-  cards, not as duplicate text columns inside the green band.
-- The first viewport uses an oversized two-line Zeeman Culture H1 and positioning
-  statement at middle-left, while both actions sit on a separate bottom baseline.
-  The message and actions remain clear of the fixed overlay header at every
-  supported viewport.
-- The second viewport is one full chapter: a two-line strategy statement,
-  three display-scale advantages, and full-bleed partner rows. One continuous
-  botanical SVG begins completely absent at the top and paints or erases with
-  scroll. The original sweeping composition, broad branches and footer return
-  use measured page-pixel coordinates, with a new tangent-matched section for
-  the added Journal length. Three coherent leaf forms stay at a uniform pixel
-  scale; branches share exact sampled anchors with the stem. Length-based leaf
-  clusters alternate fuller and narrow forms, with buds near branch tips.
-  Section positions control geometry and forest/mint colour changes. Leaves unfold
-  around a fixed petiole only after their supporting branch reaches them; reverse
-  scrolling folds them back. Placement protects actual text lines and controls,
-  trying nearby positions before omitting a leaf. The artwork travels behind
-  cards and through spare section space; individual leaves are kept clear of
-  text and links. The footer return completes at the bottom and erases in reverse.
-  There is no Three.js, WebGL or idle animation. Reduced-motion and Data Saver
-  show the complete calibrated illustration; no-JavaScript mode has a connected
-  static stem and fixed-size sprigs, plus visible mobile navigation.
-- After Work in action, “Between cultures.” introduces a manual Journal carousel:
-  two articles and a next-card preview on desktop, one and a preview on mobile.
-  Previous/next controls enhance native scrolling; article links remain available
-  without JavaScript. The sample editorial artwork is original SVG, and the three
-  roughly 500-word articles make no invented client-result claims.
-- The homepage header is transparent over the opening frame. Once scrolling
-  begins, the complete brand and navigation row becomes one compact frosted
-  off-white surface; the outer fixed header remains transparent.
-- The homepage footer is sized for laptop browsers first: compact CTA,
-  brand, Explore and Contact spacing, with Start a project remaining the
-  contact path.
-- The hero uses responsive versioned derivatives of the approved 15-second
-  London-Shanghai film. It plays silently at `0.667x`, uses a scene-aware portrait
-  crop on mobile and fades through the London poster when resetting after Shanghai.
-- The hero primary action is Our Services (`/#services`). View selected work
-  remains the secondary action. Start a project stays on the contact path.
-
-## Release Boundary
-
-Local review comes first. A branch preview may be pushed only after local approval;
-`main`, production hosting and domain settings remain unchanged until client approval.
-
-## Current Client Asset Gaps
-
-- Final approved brand lists and official logos for both marquee lanes.
-- High-resolution case imagery and verified metric dates/sources.
-- Founder profile links and approved China-facing contact details.
-- Final privacy wording and future Chinese translations.
-
-## Non-goals
-
-- No ecommerce, authentication, CMS, analytics or cookie tracking in this version.
-- Client self-authoring and hosted deployment are subsequent phases.
-- No China Business Forum agenda or event-led homepage positioning.
-- No invented evidence, partnership claims or generated testimonials.
+The v2 branch and its Vercel Preview are the review environment. Check the Services method wording with Zeeman and use the [client asset checklist](CLIENT-ASSET-CHECKLIST.md) for outstanding materials. Production publication is a separate owner decision.

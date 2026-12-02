@@ -31,7 +31,7 @@ body.page--home .brand-exchange__caption::before { flex:0 0 36px; height:1px; ma
 .home-cases__rail > * { flex:0 0 var(--card-width); min-width:0; scroll-snap-align:start; }
 .home-cases__rail .case-card { display:flex; flex-direction:column; }
 .home-cases__rail .case-card__media { flex-shrink:0; }
-.home-cases__rail .case-card__body { display:flex; flex:1; flex-direction:column; align-items:flex-start; }
+.home-cases__rail .case-card__body { background:var(--home-canvas); display:flex; flex:1; flex-direction:column; align-items:flex-start; }
 .home-cases__rail .case-card__body h3 { font-family:var(--serif); font-size:clamp(26px,2.4vw,34px); }
 .home-cases__rail .case-card__body p { font-size:15px; line-height:1.6; }
 .home-cases__rail .case-card__body .home-case__result { margin:0 0 24px; font-size:17px; line-height:1.4; }

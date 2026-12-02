@@ -1,5 +1,7 @@
 # Partner mark sources
 
+**Historical artwork register.** See the [December 2026 update](SOURCES-2026-12.md) for the seven client-supplied replacements, confirmed Azuki Room identity and cha yan review status. The entries below document the earlier artwork.
+
 - Joybuy: https://about.joybuy.com/wp-content/uploads/2026/02/logo.svg
 - Hazzys: https://en.hazzys.com/morenvyimg/mh_logo.svg
 - Khao So-i: https://www.khaosoilondon.com/

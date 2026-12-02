@@ -1,66 +1,52 @@
 # Zeeman Culture
 
-Static presentation website for Zeeman Culture, a cross-cultural creative
-marketing agency operating across London and Shanghai.
+Zeeman is an English-first editorial website for a London–Shanghai creative marketing agency. It serves a public homepage, a Services guide, nine individual case studies, About Us and Contact. Its primary domain is `www.zeemanculture.com`.
 
-## Local preview
+## Run the public site
 
-Build and serve the actual application from the repository root:
+Use Node 22.12 or later. From the repository root, run:
 
 ```sh
+npm ci
 npm run build
 node scripts/dev-server.mjs
 ```
 
-Then open `http://127.0.0.1:8093/`. Avoid `file://` or a root static server:
-they bypass the public-page rendering and feature switch.
+Open http://127.0.0.1:8093/. Rebuild after changing a template, case record or feature switch, and restart the server. In a configured checkout, `npm run dev` starts the watching server and loads `.env.local`. The public site can run with Journal paused and without Sanity credentials.
+
+## Where to make changes
+
+| Surface | Source and behaviour |
+| --- | --- |
+| Home | `index.html` supplies the hero, proof figures, two partner rows, services and founders. The build fills the case carousel from the published case records. |
+| Services | `services/index.html` contains the three methods. The homepage cards link directly to `/services/?service=influencer-marketing`, `social-media-management` or `offline-activations`. All three panels are readable with JavaScript disabled. The creator-network link opens `#creator-network`. |
+| Cases | Edit `lib/cases.mjs`. The renderer in `lib/case-views.mjs` uses those records for the industry directory at `/work/`, individual `/work/<slug>/` pages and the four featured homepage cases. The build adds published case URLs to the sitemap. |
+| About and Contact | Founders and agency information live in `about/index.html`. `lib/site.mjs` renders direct email and phone actions on Contact while the form endpoint is a placeholder. `/privacy/` contains the company’s draft notice. |
+| Artwork and type | See the [current partner artwork register](assets/brand/partners/SOURCES-2026-12.md), [earlier asset and deck sources](assets/brand/partners/SOURCES-2026-10.md) and [font licences and regeneration instructions](assets/fonts/SOURCES.md). |
+
+Keep each result beside its original activity. For HAZZYS and Joybuy, share `#instagram` or `#offline` on the brand's case page to open that activity. For example, `/work/joybuy/#instagram` opens the creator campaign. The old service-category paths redirect to the corresponding service. The browser maps the old case fragments to the dedicated case URLs. New case pages open directly with JavaScript disabled.
+
+A pending case has a name, industry and status in the collection. Add approved copy, campaign media and source attribution before publishing it. Verify that the directory count, new route and sitemap agree after rebuilding.
 
 ## Checks
 
 ```sh
+npm run build
 npm test
 python3 -m unittest discover -s tests
 node tests/server.integration.mjs
-node --check assets/js/site.js
-node --check assets/js/home-vine.js
-node --check assets/js/home-journal.js
 ```
 
-Journal is temporarily paused using `JOURNAL_ENABLED = false` in
-`lib/features.mjs`. The public build removes its navigation, homepage carousel
-and Team login, returns 404 for Journal URLs, and skips the Studio build.
-The article source, Sanity content and editor configuration are retained.
-
-To restore it, set the switch to `true`, rebuild, and restart the preview with
-`npm run dev` so the existing `.env.local` CMS settings load. Deploy separately
-after review. Do not delete or recreate Sanity content to restore Journal.
-
-Any path listed in `PAUSED_SECTIONS` (`lib/features.mjs`) is paused: its
-navigation and call-to-action links are removed, homepage cards and logos stay
-visible but inert, direct visits show a noindex maintenance page, and it leaves
-the built sitemap. Services and Cases were paused this way in November 2026 and
-are live again; to pause them, set it to `["/services/", "/work/"]`.
-
-## Services and homepage overview
-
-`/services/` contains three progressively enhanced service panels. The query
-`?service=influencer-marketing`, `?service=social-media-management` or
-`?service=offline-activations` selects a panel; case fragments select and scroll
-to their containing panel. The old category URLs redirect with HTTP 308 in both
-the local server and `vercel.json`. Without JavaScript, every panel is readable.
-
-The Cases directory owns the four homepage carousel cards. During build,
-`lib/home-overview.mjs` copies Khao So-i, Sen Sen, Azuki Room and Lotus Realm into
-the homepage before generating the API template. Rebuild and restart the local
-server after changing page HTML. Hazzys and Joybuy have both Influencer and
-Offline category memberships; the directory still contains nine case records.
-
-Brand artwork provenance and intentional text fallbacks are recorded in
-`assets/brand/partners/SOURCES-2026-10.md`. The source deck's creator images are
-kept at modest display sizes. No new campaign results were invented.
-
-For the overview's additional local integration checks:
+With the local server running, also run:
 
 ```sh
 TEST_ORIGIN=http://127.0.0.1:8093 node --test tests/services-overview.test.mjs
 ```
+
+The branch review includes Chromium and WebKit at desktop and phone viewport sizes, keyboard and no-JavaScript navigation, reduced motion, text enlargement and complete screenshot framing. See the release handover for the immutable Preview, tested revisions, screenshots and measured results.
+
+## Paused features and release
+
+`JOURNAL_ENABLED` in `lib/features.mjs` controls Journal and Team login. While false, their public links and the homepage Journal rail are omitted, Journal and Studio URLs return 404, and the build skips the Studio. Authoring code, static samples and Sanity content are retained. To review a future restoration, enable the switch in a feature branch, provide the existing Sanity configuration and rebuild before testing the editor.
+
+`PAUSED_SECTIONS` controls temporary maintenance for public sections independently of Journal. The redesign delivery branch is `redesign/v2-type-services-cases`. Pushes to `main` deploy to production. The v2 handover is a branch Preview for client review.

@@ -1,5 +1,7 @@
 # Zeeman partner marks and Instagram case artwork — October 2026
 
+**Historical artwork register.** See the [December 2026 update](SOURCES-2026-12.md) for the seven client-supplied replacements, confirmed Azuki Room identity and cha yan review status. The entries below document the earlier artwork.
+
 Verified or extracted 19 October 2026. This supplements `SOURCES.md`; existing assets are untouched.
 
 Use the caption **Selected agency and creator-network collaborations.** The supplied deck and client instructions establish the intended collaboration list; these source URLs establish artwork identity, not a claim that every brand was a direct agency client. Brand artwork remains the respective owner's property.

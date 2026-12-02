@@ -1,32 +1,24 @@
-# Zeeman Culture Launch Asset Checklist
+# Client review and outstanding assets
 
-The local demo uses approved pitch-deck material and temporary visual fallbacks. Replace or confirm the following before production launch.
+## Decisions for Zeeman
 
-## Required Replacements
+| Item | What we need | What readers see in this Preview |
+| --- | --- | --- |
+| cha yan | Confirm the public display name and whether it belongs in China → Global or UK & local brands. | The supplied green badge is held for review. The two rows contain 17 brands. |
+| Belly Bliss and Flying Fat Sheep | For each, send an approved short account of the work, original campaign imagery and the source for any result to publish. | Both logos appear in the partner rows. The case collection reserves Hospitality for Belly Bliss and Retail for Flying Fat Sheep. |
+| Three future Fashion projects | Supply the names, approved stories and original images as they become available. | HAZZYS is the published Fashion case. |
+| Higher-resolution case images | Start with the original Sen Sen dining post. Export the full social post, including the app interface, and retain captions or city labels on any composite. | The current deck images use modest display sizes. Sen Sen is described as 5 creators per month. |
+| Services methodology | Review the three tab introductions, method steps and creator-network wording against the way your team works. | The review copy is on the Services page. |
 
-- Final approved brand lists for both homepage marquee lanes.
-- Official partner logo files, preferably SVG or transparent PNG at 2x display size.
-- High-resolution originals for case-study screenshots and campaign images.
-- A matching approved portrait for Jinghang Yang and approved founder biographies.
-- Founder profile URLs for any public LinkedIn or portfolio links.
-- Approved client testimonials with name, role, company and written permission.
-- Dates, measurement windows and sources for every published performance metric.
-- Verified China-facing email, telephone, WeChat or RED details, if these should be public.
-- Company-approved privacy wording, legal entity name, registered address and retention policy.
-- A Formspree form ID owned by the company; update both the form `action` and
-  `data-form-endpoint` before enabling live submissions.
+## Confirmed artwork
 
-## Current Temporary Slots
+The client-supplied Azuki badge represents **The Azuki Room**. It appears in UK & local brands and links to the Azuki Room case study. Sen Sen Noodle Bar and Patara Wimbledon have separate marks. The seven replacements and the cha yan review source are listed in the [December artwork register](assets/brand/partners/SOURCES-2026-12.md).
 
-- The China-to-Europe marquee includes one clearly marked pending slot until the
-  client approves the remaining brands and logos.
-- Partner wordmarks for Sen Sen, Azuki Room, Lotus Realm and V Club are typographic placeholders.
-- Existing low-resolution social screenshots are intentionally kept inside phone-sized frames.
-- The approved Zeeman seal and Mengzhu Cao portrait are integrated in this branch.
-- The privacy page is marked `noindex` and must remain a draft until legal approval.
+Keep an untouched original for each brand and campaign. For new metrics, include the activity, unit, dates or measurement window, and supporting source. A logo establishes identity. Publishing a case also requires evidence of the work.
 
-## Future Chinese Version
+## Before enabling additional features
 
-- Reserve `/zh/` for approved Chinese translations.
-- Translate route by route and add `hreflang` metadata only when equivalent pages exist.
-- Do not expose a language switch before the translated pages are reviewed.
+- For a live enquiry form, supply the company-owned form endpoint, review who receives enquiries and confirm delivery with a test. The current Contact page offers the published email and phone.
+- For the final privacy notice, confirm the legal entity, registered address, data handling, retention and approved company wording.
+- For a future Chinese-language edition, approve translations route by route before adding a language selector and alternate-page metadata. Noto Sans SC already supports the Chinese text used in this release.
+- For Journal, agree who owns the editor accounts and can publish. The authoring code and content are retained behind the feature switch.
