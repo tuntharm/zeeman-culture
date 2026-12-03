@@ -151,10 +151,10 @@
     });
     inkGradient.after(gradient);
   };
-  tone('vine-outline', '#0f4a36', '#dcebdc');
-  tone('vine-fill', '#b9d5c2', '#cfe3d1');
-  tone('vine-shade', '#2f6b4f', '#5c8a6f');
-  tone('vine-glint', '#ffffff', '#f4f8ef');
+  // Brush tones: the logo's ink on the ivory sections, warm cream on the dark
+  // green bands; the dry-brush streak is the background showing through.
+  tone('vine-brush', '#2d4d3e', '#e4e8c9');
+  tone('vine-dry', '#f7f8f4', '#0f4a36');
   const layerGroup = className => {
     const node = document.createElementNS(NS, 'g');
     node.setAttribute('class', className);
@@ -170,31 +170,27 @@
   let stemLeaves = [];
   let tendrils = [];
   let finalLeaf = null;
-  // Every vine piece is a shaded tube: a light-green body with an inked edge,
-  // two bands of shade on the side away from the light and a fine highlight.
-  const makeTube = (parent, points, widths) => {
-    const layer = (name, paint) => {
-      const path = document.createElementNS(NS, 'path');
-      path.setAttribute('class', `home-scroll-vine__tube-${name}`);
-      Object.entries(paint).forEach(([key, value]) => path.setAttribute(key, value));
-      parent.append(path);
-      return path;
-    };
+  // Every vine piece is a single brush ribbon whose width follows the
+  // stroke, like Chinese brush painting; the stem also carries a broken
+  // dry-brush streak where the ink runs thin.
+  const makeTube = (parent, points, widths, dry = false) => {
     const normals = points.map((p, i) => {
       const a = points[Math.max(0, i - 1)], b = points[Math.min(points.length - 1, i + 1)];
       const size = Math.hypot(b.x - a.x, b.y - a.y) || 1;
       return { x: -(b.y - a.y) / size, y: (b.x - a.x) / size };
     });
-    // Light comes from the upper left; the highlight faces it.
-    const facing = normals.reduce((sum, n) => sum - 0.45 * n.x - 0.9 * n.y, 0) >= 0 ? 1 : -1;
-    return {
-      points, widths, drawn: -1,
-      normals: normals.map(n => ({ x: n.x * facing, y: n.y * facing })),
-      body: layer('body', { fill: 'url(#vine-fill)', stroke: 'url(#vine-outline)' }),
-      shade: layer('shade', { fill: 'url(#vine-shade)' }),
-      deep: layer('deep', { fill: 'url(#vine-shade)' }),
-      glint: layer('glint', { fill: 'none', stroke: 'url(#vine-glint)' }),
-    };
+    const body = document.createElementNS(NS, 'path');
+    body.setAttribute('class', 'home-scroll-vine__brush');
+    body.setAttribute('fill', 'url(#vine-brush)');
+    parent.append(body);
+    let streak = null;
+    if (dry) {
+      streak = document.createElementNS(NS, 'path');
+      streak.setAttribute('class', 'home-scroll-vine__brush-dry');
+      streak.setAttribute('stroke', 'url(#vine-dry)');
+      parent.append(streak);
+    }
+    return { points, widths, normals, body, streak, drawn: -1 };
   };
   const renderTube = (tube, progress) => {
     const count = tube.points.length;
@@ -211,27 +207,25 @@
     }
     if (last === tube.drawn) return;
     tube.drawn = last;
-    const layers = [tube.body, tube.shade, tube.deep, tube.glint];
-    if (last < 2) { layers.forEach(path => path.removeAttribute('d')); return; }
-    const lit = [], dark = [], shadeEdge = [], inner = [], deepEdge = [], glint = [];
+    if (last < 2) { tube.body.removeAttribute('d'); tube.streak?.removeAttribute('d'); return; }
+    const left = [], right = [];
+    let dry = '', drawing = false;
     const at = (p, n, k) => `${(p.x + n.x * k).toFixed(1)} ${(p.y + n.y * k).toFixed(1)}`;
     for (let i = 0; i <= last; i++) {
       // A growing tip while drawing; finished pieces keep their own taper.
       const gap = tube.ratios ? (tube.ratios[last] - tube.ratios[i]) * tube.length / 6 : last - i;
       const tip = progress >= 1 ? 1 : Math.min(1, 0.2 + gap / 16);
       const w = tube.widths[i] * tip, p = tube.points[i], n = tube.normals[i];
-      lit.push(at(p, n, w));
-      dark.push(at(p, n, -w));
-      shadeEdge.push(at(p, n, w * 0.05));
-      inner.push(at(p, n, -w * 0.86));
-      deepEdge.push(at(p, n, -w * 0.4));
-      glint.push(at(p, n, w * 0.48));
+      left.push(at(p, n, w));
+      right.push(at(p, n, -w));
+      if (tube.streak) {
+        const thick = w > tube.dryFrom;
+        if (thick) { dry += `${drawing ? 'L' : 'M'}${at(p, n, -w * 0.32)}`; drawing = true; }
+        else drawing = false;
+      }
     }
-    const ring = (a, b) => `M${a.join('L')}L${b.reverse().join('L')}Z`;
-    tube.body.setAttribute('d', ring(lit, dark));
-    tube.shade.setAttribute('d', ring(shadeEdge, [...inner]));
-    tube.deep.setAttribute('d', ring(deepEdge, inner));
-    tube.glint.setAttribute('d', `M${glint.join('L')}`);
+    tube.body.setAttribute('d', `M${left.join('L')}L${right.reverse().join('L')}Z`);
+    if (tube.streak) { if (dry) tube.streak.setAttribute('d', dry); else tube.streak.removeAttribute('d'); }
   };
 
   const element = (tag, attributes, parent = details) => {
@@ -261,6 +255,14 @@
 
   const rebuild = () => {
     layoutPending = false;
+    // Seeded, so the uneven leaf rhythm is the same on every visit and rebuild.
+    let seed = 20261202;
+    const random = () => {
+      seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
     const storyRect = story.getBoundingClientRect();
     const width = story.clientWidth;
     height = storyRect.height;
@@ -317,9 +319,11 @@
       const node = story.querySelector(selector);
       return node ? width - (node.getBoundingClientRect().right - storyRect.left) : width;
     }));
-    const nearEdge = mobile ? 7 : 10;
+    // On phones the bows swing across the whole side margin, so the stem
+    // flows past the cards instead of running straight down the edge.
+    const nearEdge = mobile ? 5 : 10;
     const farEdge = Math.max(nearEdge, Math.min(mobile ? 32 : 64,
-      overviewGutter - (mobile ? 4.5 : 9) - 4));
+      overviewGutter - (mobile ? 3.5 : 13)));
     const ease = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
     const map = (p, after = p.y >= insertionY) => {
       // Leave room for the narrower right-hand tablet column. Ease back into
@@ -335,8 +339,12 @@
         / (compactAnchors[chapter + 1][0] - compactAnchors[chapter][0]));
       const bend = (1 - Math.cos(2 * Math.PI * phase)) / 2;
       const curveX = width - (nearEdge + (farEdge - nearEdge) * bend);
+      // Phones: the footer copy is left-aligned, so the stem sways through the
+      // open right-hand space in a slow S, as in the client's reference.
+      const footerT = mobile && !journal ? clamp((p.y - compactAnchors[4][0]) / (4232 - compactAnchors[4][0])) : 0;
+      const footerBow = 88 * (1 - Math.cos(3 * Math.PI * footerT)) / 2;
       return {
-        x: baseX + (curveX - baseX) * weight,
+        x: baseX + (curveX - baseX) * weight - footerBow,
         y: journal ? p.y * scaleY + (after ? journalHeight : 0) : compactY(p.y),
       };
     };
@@ -416,24 +424,13 @@
     const forward = { x: (end.x - before.x) / endSize, y: (end.y - before.y) / endSize };
     let inward = { x: -forward.y, y: forward.x };
     if (inward.x * (width / 2 - end.x) < 0) inward = { x: -inward.x, y: -inward.y };
+    // The stroke ends as the brush lifts: a long tail drifting gently inward.
     const room = height - 14 - end.y;
-    const unit = Math.min(mobile ? 0.62 : 1, Math.max(0.5, room / 115));
-    const loopAdvance = 5 * unit, loopRadius = 16 * unit;
+    const unit = Math.min(mobile ? 0.7 : 1, Math.max(0.5, room / 115));
     const finish = [];
-    for (let i = 1; i <= 48; i++) {
-      const theta = Math.PI + 2 * Math.PI * i / 48;
-      const along = loopAdvance * (theta - Math.PI) - loopRadius * Math.sin(theta);
-      const across = loopRadius * (1 + Math.cos(theta));
+    for (let i = 1; i <= 24; i++) {
+      const t = i / 24, along = 72 * unit * t, across = 18 * unit * (1 - Math.cos(Math.PI * t / 2));
       finish.push({ x: end.x + forward.x * along + inward.x * across, y: end.y + forward.y * along + inward.y * across });
-    }
-    const tailStart = finish.at(-1);
-    // The tail swings outward, so the last leaf hangs away from the text,
-    // unless the stem already runs along the page edge.
-    const outwardRoom = end.x > width / 2 ? width - end.x : end.x;
-    const swing = outwardRoom > 26 ? -1 : 1;
-    for (let i = 1; i <= 20; i++) {
-      const t = i / 20, along = 42 * unit * t, across = swing * 11 * unit * (1 - Math.cos(Math.PI * t / 2));
-      finish.push({ x: tailStart.x + forward.x * along + inward.x * across, y: tailStart.y + forward.y * along + inward.y * across });
     }
     d += finish.map(p => `L${pair(p)}`).join('');
     strokes.forEach(path => path.setAttribute('d', d));
@@ -446,21 +443,22 @@
     reach = samples.map(p => (lowest = Math.max(lowest, p.y)));
     // Brush width: a tilted nib swells near-vertical strokes and thins the
     // diagonals, a slow pressure swell varies it further; both ends taper.
-    const [thin, thick] = mobile ? [1.7, 3.1] : [2.6, 4.9];
+    const [thin, thick] = mobile ? [1.0, 1.95] : [1.2, 2.4];
     const nibAngle = 0.42;
     const rawWidths = samples.map((point, i) => {
       const a = samples[Math.max(0, i - 3)], b = samples[Math.min(samples.length - 1, i + 3)];
       const angle = Math.atan2(b.y - a.y, b.x - a.x);
       const t = i / (samples.length - 1);
       const nib = Math.abs(Math.sin(angle - nibAngle));
-      const pressure = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * (mobile ? 5 : 7) + 1.3);
-      const taper = Math.min(1, length * t / 40) * (0.22 + 0.78 * ease(length * (1 - t) / (mobile ? 55 : 80)));
-      return (thin + (thick - thin) * clamp(0.6 * nib * nib + 0.4 * pressure)) * taper;
+      const pressure = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * (mobile ? 3 : 4) + 1.3);
+      const taper = Math.min(1, length * t / 40) * (0.06 + 0.94 * ease(length * (1 - t) / (mobile ? 170 : 240)));
+      return (thin + (thick - thin) * clamp(0.5 * nib * nib + 0.5 * pressure)) * taper;
     });
     stemWidths = rawWidths.map((_, i) => {
       let sum = 0, count = 0;
       for (let j = Math.max(0, i - 8); j <= Math.min(rawWidths.length - 1, i + 8); j++) { sum += rawWidths[j]; count++; }
-      return sum / count;
+      // A slight unevenness along the edge, as a brush leaves.
+      return sum / count * (1 + 0.07 * Math.sin(i * 0.9 + 2.1 * Math.sin(i * 0.13)));
     });
     stemNormals = samples.map((point, i) => {
       const a = samples[Math.max(0, i - 1)], b = samples[Math.min(samples.length - 1, i + 1)];
@@ -482,7 +480,9 @@
       return stemWidths[i] * (1 - t) + stemWidths[i + 1] * t;
     });
     stemLayer.replaceChildren();
-    stemTube = makeTube(stemLayer, tubePoints, tubeWidths);
+    stemTube = makeTube(stemLayer, tubePoints, tubeWidths, true);
+    // The dry-brush streak shows only where the stroke is at its widest.
+    stemTube.dryFrom = mobile ? 1.45 : 1.75;
     stemTube.ratios = tubeRatios;
     stemTube.length = length;
     const gradient = svg.querySelector('[data-vine-gradient]');
@@ -527,7 +527,8 @@
         protect({ left, right, top, bottom, width: right - left, height: bottom - top });
       });
     }
-    story.querySelectorAll('button, a.button').forEach(node => protect(node.getBoundingClientRect()));
+    // Whole buttons and text links, including their decorative arrows.
+    story.querySelectorAll('button, a.button, a.text-link').forEach(node => protect(node.getBoundingClientRect()));
     // Cards sit above the vine; leaves are placed only where they stay visible.
     story.querySelectorAll('[data-vine-avoid]').forEach(node => protect(node.getBoundingClientRect()));
     const intersects = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
@@ -603,7 +604,11 @@
     details.replaceChildren();
     branchLayer.replaceChildren();
     branches = [];
-    const branchRoutes = route.branches.map(branch => {
+    // The brush vine keeps two gestures from the original composition, the
+    // reach into the introduction and the footer sweep; elsewhere its leaves
+    // grow straight off the stem.
+    const keepBranches = ['vine-d-strategy-01', 'vine-d-footer-return'];
+    const branchRoutes = route.branches.filter(branch => keepBranches.includes(branch.name)).map(branch => {
       const points = parse(branch.d);
       const after = points[0].y >= insertionY;
       let mapped = points.map(p => map(p, after));
@@ -613,6 +618,14 @@
         const size = branch.name.includes('cases') ? 0.045 : (mobile ? 0.4 : 0.25);
         mapped = mapped.map(p => ({ x: anchor.x + (p.x - anchor.x) * size,
           y: anchor.y + (p.y - anchor.y) * size }));
+      }
+      // The long reaches into the introduction and footer stay nearer the
+      // edge, so the vine grows along the page rather than across it.
+      const reachScale = { 'vine-d-strategy-01': 0.58, 'vine-d-strategy-02': 0.55, 'vine-d-footer-upper': 0.72 }[branch.name];
+      if (reachScale && !tablet) {
+        const anchor = mapped[0];
+        mapped = mapped.map(p => ({ x: anchor.x + (p.x - anchor.x) * reachScale,
+          y: anchor.y + (p.y - anchor.y) * reachScale }));
       }
       return { ...branch, points: mapped };
     });
@@ -676,44 +689,25 @@
       }));
       if (blocked > 0) tubePoints.length = Math.max(8, blocked - 2);
       const reachAt = (tubePoints.length - 1) / segments;
-      if (total * reachAt > 60) {
-        const tipEnd = tubePoints.at(-1), tipBefore = tubePoints.at(-3);
-        const size = Math.hypot(tipEnd.x - tipBefore.x, tipEnd.y - tipBefore.y) || 1;
-        const along = { x: (tipEnd.x - tipBefore.x) / size, y: (tipEnd.y - tipBefore.y) / size };
-        let up = { x: -along.y, y: along.x };
-        if (up.y > 0) up = { x: -up.x, y: -up.y };
-        const radius = mobile ? 3.5 : 6;
-        const center = { x: tipEnd.x + up.x * radius, y: tipEnd.y + up.y * radius };
-        const start = Math.atan2(tipEnd.y - center.y, tipEnd.x - center.x);
-        const turn = along.x * up.y - along.y * up.x > 0 ? 1 : -1;
-        for (let i = 1; i <= 14; i++) {
-          const angle = start + turn * Math.PI * 1.25 * i / 14, r = radius * (1 - 0.35 * i / 14);
-          tubePoints.push({ x: center.x + Math.cos(angle) * r, y: center.y + Math.sin(angle) * r });
-        }
-      }
-      const baseWidth = Math.min(stemWidths[nearest] * 0.72, 0.9 + total * 0.02);
-      const tubeWidths = tubePoints.map((p, i) => 0.45 + (baseWidth - 0.45) * Math.pow(1 - i / Math.max(1, tubePoints.length - 1), 0.85));
+      const baseWidth = Math.min(stemWidths[nearest] * 0.8, 0.5 + total * 0.008);
+      const tubeWidths = tubePoints.map((p, i) => 0.2 + (baseWidth - 0.2) * Math.pow(1 - i / Math.max(1, tubePoints.length - 1), 0.8));
       const tube = makeTube(branchLayer, tubePoints, tubeWidths);
       tube.to = reachAt;
-      const count = returning ? 9 : clamp(Math.round(total / (mobile ? 24 : 105)), mobile ? 3 : 4, mobile ? 4 : 7);
-      const rhythms = {
-        3: [0.19, 0.52, 0.88], 4: [0.18, 0.39, 0.64, 0.88],
-        5: [0.16, 0.34, 0.52, 0.70, 0.88], 6: [0.14, 0.26, 0.43, 0.57, 0.73, 0.89],
-        7: [0.13, 0.23, 0.37, 0.49, 0.64, 0.77, 0.90],
-      };
+      // A few small leaves, unevenly spaced: one or two on a sprig, at most
+      // three on a long branch and four along the footer sweep.
+      const count = returning ? 3 : 2;
+      const layouts = { 2: [0.45, 0.84], 3: [0.28, 0.6, 0.9] };
       const leafFrom = 0.1;
-      const positions = returning ? Array.from({ length: count }, (_, i) => leafFrom + (0.94 - leafFrom) * i / (count - 1)) : rhythms[count];
+      const positions = layouts[count].map(at => clamp(at + (random() - 0.5) * 0.08, 0.12, 0.93));
       positions.forEach((at, leafIndex) => {
         if (at > reachAt - 0.03) return;
-        const angle = [38, -56, 45, -40, 58, -47, 34][leafIndex % 7];
-        const scale = mobile ? [0.66, 0.60, 0.70, 0.63][leafIndex % 4] : [1.10, 0.95, 1.20, 1, 1.12, 0.92, 1][leafIndex % 7];
+        const lean = -26 + random() * 14;
+        const scale = (mobile ? 1.45 : 1.5) + random() * 0.4;
         const group = element('g', { class: `home-scroll-vine__leaf${dark ? ' home-scroll-vine__leaf--light' : ''}`,
           'data-vine-leaf': '', 'data-leaf-branch': branch.name,
         });
-        element('path', { class: 'home-scroll-vine__leaf-petiole', d: 'M0 0Q4 -1 7 0' }, group);
-        const attachment = element('g', { transform: 'translate(7 0)' }, group);
-        const blade = element('g', { 'data-vine-leaf-blade': '' }, attachment);
-        const shape = leafIndex === count - 1 ? 'bud' : ((leafIndex + index) % 2 ? 'narrow' : 'full');
+        const blade = element('g', { 'data-vine-leaf-blade': '' }, group);
+        const shape = leafIndex === 1 && count > 2 ? 'bud' : ((leafIndex + index) % 2 ? 'narrow' : 'full');
         element('use', { href: `#vine-leaf-${shape}` }, blade);
         let accepted = false;
         for (const shift of [0, -0.035, 0.035, -0.07, 0.07]) {
@@ -722,9 +716,10 @@
           const node = path.getPointAtLength(distance);
           const before = path.getPointAtLength(Math.max(0, distance - 1));
           const after = path.getPointAtLength(Math.min(total, distance + 1));
-          const tangent = Math.atan2(after.y - before.y, after.x - before.x) * 180 / Math.PI;
-          for (const side of [1, -1]) {
-            group.setAttribute('transform', `translate(${node.x} ${node.y}) rotate(${tangent + angle * side}) scale(${scale})`);
+          const forward = after.x >= before.x ? 1 : -1;
+          for (const side of [forward, -forward]) {
+            // Brush leaves hang from their stalks, facing the way the branch grows.
+            group.setAttribute('transform', `translate(${node.x} ${node.y}) scale(${side * scale} ${shape === 'bud' ? -scale : scale}) rotate(${shape === 'bud' ? lean + 14 : lean})`);
             // Reserve the full movement envelope, including the blade's small unfolding rotation.
             const boxes = [0, -8, 8].map(rotation => {
               blade.setAttribute('transform', `rotate(${rotation})`);
@@ -740,7 +735,7 @@
             group.dataset.anchorX = node.x;
             group.dataset.anchorY = node.y;
             placedLeafRects.push({ left: box.left - 2, right: box.right + 2, top: box.top - 2, bottom: box.bottom + 2 });
-            leafNodes.push({ group, blade, at: candidate, turn: angle * side > 0 ? -8 : 8,
+            leafNodes.push({ group, blade, at: candidate, turn: side > 0 ? -8 : 8,
               clearance: Math.min(0.08, 8 / total, (1 - candidate) / 2) });
             accepted = true;
             break;
@@ -772,9 +767,9 @@
       placedLeafRects.push(box);
       return true;
     };
-    (mobile ? [0.22, 0.47, 0.72, 0.95] : [0.17, 0.36, 0.55, 0.74, 0.93]).forEach((at, k) => {
+    [].forEach((at, k) => {
       const point = pointAt(at);
-      const size = mobile ? 0.65 : 1;
+      const size = mobile ? 0.55 : 0.8;
       for (const side of k % 2 ? [1, -1] : [-1, 1]) {
         const out = { x: point.normal.x * side, y: point.normal.y * side };
         const start = { x: point.x + out.x * point.width, y: point.y + out.y * point.width };
@@ -800,48 +795,63 @@
         break;
       }
     });
-    const leafCount = Math.floor(length / (mobile ? 88 : 150));
-    for (let n = 1; n < leafCount; n++) {
-      const at = n / leafCount;
-      if (at < 0.035) continue;
+    // Brush leaves straight off the stem: long bare stretches, the odd close
+    // pair, varied size and angle. Hanging leaves lie at a gentle slope; the
+    // outline buds point upward.
+    const placeStemLeaf = (at, shape, sides) => {
       const point = pointAt(at);
       const dark = onDark(point.y);
       const group = element('g', { class: `home-scroll-vine__leaf home-scroll-vine__leaf--stem${dark ? ' home-scroll-vine__leaf--light' : ''}`,
         'data-vine-leaf': '', 'data-leaf-branch': 'stem' });
-      element('path', { class: 'home-scroll-vine__leaf-petiole', d: 'M0 0Q4 -1 7 0' }, group);
-      const blade = element('g', { 'data-vine-leaf-blade': '' }, element('g', { transform: 'translate(7 0)' }, group));
-      element('use', { href: `#vine-leaf-${n % 3 === 2 ? 'narrow' : 'full'}` }, blade);
-      const scale = mobile ? [0.6, 0.68, 0.56][n % 3] : [1.02, 0.88, 1.12][n % 3];
-      let accepted = false;
-      for (const side of n % 2 ? [1, -1] : [-1, 1]) {
-        for (const angle of [48, 34, 62]) {
-          const x = point.x + point.normal.x * point.width * side, y = point.y + point.normal.y * point.width * side;
-          // Point upward and outward, like a climbing vine.
-          group.setAttribute('transform', `translate(${x} ${y}) rotate(${point.tangent + 180 - angle * side}) scale(${scale})`);
-          if (!claim(group)) continue;
-          stemLeaves.push({ group, blade, at, turn: side > 0 ? 8 : -8 });
-          accepted = true;
-          break;
+      const blade = element('g', { 'data-vine-leaf-blade': '' }, group);
+      element('use', { href: `#vine-leaf-${shape}` }, blade);
+      const bud = shape === 'bud';
+      const scale = mobile ? 1.6 + random() * 0.4 : 1.6 + random() * 0.45;
+      const lean = bud ? -14 + random() * 12 : -26 + random() * 14;
+      for (const side of sides) {
+        // Mirror the leaf to the side of the stem it grows from; a leaf may
+        // shrink a little to stay on its side before it tries the other.
+        const outward = point.normal.x * side < 0 ? -1 : 1;
+        for (const size of [scale, scale * 0.8]) {
+          for (const tilt of [lean, lean - 10, lean + 9]) {
+            const x = point.x + point.normal.x * point.width * side, y = point.y + point.normal.y * point.width * side;
+            group.setAttribute('transform', `translate(${x} ${y}) scale(${outward * size} ${bud ? -size : size}) rotate(${tilt})`);
+            if (!claim(group)) continue;
+            stemLeaves.push({ group, blade, at, turn: side > 0 ? 8 : -8 });
+            return true;
+          }
         }
-        if (accepted) break;
       }
-      if (!accepted) group.remove();
+      group.remove();
+      return false;
+    };
+    // The side value whose leaf points towards screen direction dir (-1 left, 1 right).
+    const sideFacing = (at, dir) => (pointAt(at).normal.x * dir >= 0 ? 1 : -1);
+    // Phones: the footer follows the client's reference, a hanging leaf, an
+    // outline leaf pointing up and another hanging leaf along one slow S.
+    const footerFrom = mobile ? ratioAtY(footerTop + 24) : 2;
+    const rhythm = [1, 0.32, 1.7, 0.9, 2.3, 0.55, 1.25, 0.3, 1.9, 1.05, 0.7, 2.1];
+    const baseGap = mobile ? 250 : 330;
+    let leafSide = -1;
+    for (let distance = length * 0.05, n = 0; distance < length * 0.97; n++) {
+      const multiplier = rhythm[n % rhythm.length];
+      // A close pair sits on the other side; otherwise sides mostly alternate.
+      if (multiplier < 0.4 || random() < 0.8) leafSide = -leafSide;
+      const at = distance / length;
+      distance += baseGap * multiplier * (0.85 + random() * 0.3);
+      if (at >= footerFrom - 0.01) continue;
+      const pick = random();
+      placeStemLeaf(at, pick < 0.55 ? 'full' : pick < 0.8 ? 'narrow' : 'bud', [leafSide, -leafSide]);
+    }
+    if (mobile) {
+      const span = 0.982 - footerFrom;
+      [[0.15, 'full', -1], [0.47, 'bud', 1], [0.8, 'narrow', -1]].forEach(([f, shape, dir]) => {
+        const at = footerFrom + span * f;
+        const side = sideFacing(at, dir);
+        placeStemLeaf(at, shape, [side, -side]);
+      });
     }
     finalLeaf = null;
-    {
-      const tip = samples.at(-1), back = samples.at(-6);
-      const heading = Math.atan2(tip.y - back.y, tip.x - back.x) * 180 / Math.PI;
-      const leaf = element('g', { class: `home-scroll-vine__leaf${onDark(tip.y) ? ' home-scroll-vine__leaf--light' : ''}`,
-        'data-vine-leaf': '', 'data-leaf-branch': 'stem-end' });
-      element('path', { class: 'home-scroll-vine__leaf-petiole', d: 'M0 0Q4 -1 7 0' }, leaf);
-      const blade = element('g', { 'data-vine-leaf-blade': '' }, element('g', { transform: 'translate(7 0)' }, leaf));
-      element('use', { href: '#vine-leaf-full' }, blade);
-      for (const bend of [0, -18, 18, -34, 34]) {
-        leaf.setAttribute('transform', `translate(${tip.x} ${tip.y}) rotate(${heading + bend}) scale(${mobile ? 0.62 : 0.95})`);
-        if (claim(leaf)) { finalLeaf = { group: leaf, blade }; break; }
-      }
-      if (!finalLeaf) leaf.remove();
-    }
     vine.dataset.geometryWidth = width;
     vine.dataset.geometryHeight = height;
     document.documentElement.classList.add('vine-ready');
